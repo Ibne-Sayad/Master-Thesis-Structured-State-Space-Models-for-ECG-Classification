@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local data files
+data/metadata.csv
+data/split_manifest.csv
+data/signals.tar
+data/processed/
+
+# Generated outputs
+runs/
+outputs/
+*.log
+

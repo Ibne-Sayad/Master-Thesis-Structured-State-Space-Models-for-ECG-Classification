@@ -1,0 +1,107 @@
+"""Tar-based loader for the ECG 3 Datasets package."""
+
+from __future__ import annotations
+
+from io import BytesIO
+from pathlib import Path
+import tarfile
+from typing import Iterable
+
+import numpy as np
+import pandas as pd
+
+
+LABEL_PREFIX = "diagnostic_superclass__"
+ECG_3_LABELS = ["NORM", "MI", "STTC", "CD", "HYP", "OTHER"]
+ECG_3_LABEL_COLUMNS = [f"{LABEL_PREFIX}{label}" for label in ECG_3_LABELS]
+
+
+class ECG3Datasets:
+    """PyTorch-compatible dataset that reads signals directly from signals.tar.
+
+    Each item returns a signal shaped ``[channels, time]`` and a multi-hot target
+    vector ordered as ``ECG_3_LABEL_COLUMNS`` by default.
+    """
+
+    def __init__(
+        self,
+        manifest_path: str | Path,
+        split: str = "train",
+        labels: Iterable[str] = ECG_3_LABEL_COLUMNS,
+        normalize: str | None = "zscore",
+        channels_first: bool = True,
+    ) -> None:
+        self.manifest_path = Path(manifest_path)
+        if not self.manifest_path.exists():
+            raise FileNotFoundError(f"Missing manifest: {self.manifest_path}")
+
+        self.manifest = pd.read_csv(self.manifest_path, dtype={"record_id": str, "patient_id": str}, low_memory=False)
+        self.manifest = self.manifest[self.manifest["split"] == split].reset_index(drop=True)
+        if self.manifest.empty:
+            raise ValueError(f"No rows found for split {split!r} in {self.manifest_path}")
+
+        self.labels = list(labels)
+        missing_labels = [label for label in self.labels if label not in self.manifest.columns]
+        if missing_labels:
+            raise ValueError(f"Manifest is missing label columns: {missing_labels}")
+
+        self.normalize = normalize
+        self.channels_first = channels_first
+        self._archives: dict[str, tarfile.TarFile] = {}
+
+    def __len__(self) -> int:
+        return len(self.manifest)
+
+    def close(self) -> None:
+        for archive in self._archives.values():
+            archive.close()
+        self._archives.clear()
+
+    def _archive(self, tar_path: str) -> tarfile.TarFile:
+        tar_path = str(tar_path)
+        archive = self._archives.get(tar_path)
+        if archive is None:
+            archive = tarfile.open(tar_path, "r")
+            self._archives[tar_path] = archive
+        return archive
+
+    def _load_npz_from_tar(self, tar_path: str, tar_member: str) -> tuple[np.ndarray, int]:
+        archive = self._archive(tar_path)
+        extracted = archive.extractfile(tar_member)
+        if extracted is None:
+            raise FileNotFoundError(f"Could not read {tar_member!r} from {tar_path!r}")
+
+        with np.load(BytesIO(extracted.read())) as npz:
+            signal = npz["signal"].astype(np.float32)
+            fs = int(np.asarray(npz["fs"]).item())
+        return signal, fs
+
+    def __getitem__(self, index: int):
+        import torch
+
+        row = self.manifest.iloc[index]
+        signal, fs = self._load_npz_from_tar(row["tar_path"], row["tar_member"])
+
+        if self.normalize == "zscore":
+            mean = signal.mean(axis=0, keepdims=True)
+            std = signal.std(axis=0, keepdims=True)
+            signal = (signal - mean) / np.maximum(std, 1e-6)
+        elif self.normalize not in {None, "none"}:
+            raise ValueError(f"Unknown normalization mode: {self.normalize!r}")
+
+        if self.channels_first:
+            signal = signal.T
+
+        target = row[self.labels].to_numpy(dtype=np.float32)
+        return {
+            "signal": torch.from_numpy(np.ascontiguousarray(signal)),
+            "target": torch.from_numpy(target),
+            "fs": fs,
+            "record_id": row["record_id"],
+            "patient_id": row["patient_id"],
+            "dataset": row["dataset"],
+        }
+
+    def __del__(self) -> None:
+        self.close()
+
