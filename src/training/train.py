@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -146,9 +147,16 @@ def main() -> None:
     )
 
     best_macro_auroc = -float("inf")
+    history = []
     for epoch in range(1, epochs + 1):
         train_loss = train_one_epoch(model, train_loader, criterion, optimizer, device)
         val_metrics = evaluate(model, val_loader, criterion, device, training_config["threshold"])
+        epoch_record = {
+            "epoch": epoch,
+            "train_loss": train_loss,
+            **{f"val_{key}": value for key, value in val_metrics.items()},
+        }
+        history.append(epoch_record)
         print(
             f"epoch={epoch:03d} train_loss={train_loss:.4f} "
             f"val_loss={val_metrics['loss']:.4f} "
@@ -170,6 +178,25 @@ def main() -> None:
                 },
                 output_dir / "best.pt",
             )
+
+        torch.save(
+            {
+                "model": model.state_dict(),
+                "config": config,
+                "model_name": args.model,
+                "epoch": epoch,
+                "val_metrics": val_metrics,
+            },
+            output_dir / "last.pt",
+        )
+
+        with (output_dir / "history.json").open("w", encoding="utf-8") as file:
+            json.dump(history, file, indent=2)
+        with (output_dir / "history.csv").open("w", encoding="utf-8") as file:
+            headers = list(history[0])
+            file.write(",".join(headers) + "\n")
+            for row in history:
+                file.write(",".join(str(row[header]) for header in headers) + "\n")
 
 
 if __name__ == "__main__":
