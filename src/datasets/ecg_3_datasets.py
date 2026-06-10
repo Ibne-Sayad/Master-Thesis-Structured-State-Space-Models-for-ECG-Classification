@@ -49,6 +49,18 @@ class ECG3Datasets:
         self.channels_first = channels_first
         self._archives: dict[str, tarfile.TarFile] = {}
 
+    def _resolve_path(self, path: str | Path) -> Path:
+        path = Path(path)
+        if path.is_absolute() and path.exists():
+            return path
+        if path.exists():
+            return path
+        for parent in self.manifest_path.resolve().parents:
+            candidate = parent / path
+            if candidate.exists():
+                return candidate
+        return path
+
     def __len__(self) -> int:
         return len(self.manifest)
 
@@ -58,7 +70,7 @@ class ECG3Datasets:
         self._archives.clear()
 
     def _archive(self, tar_path: str) -> tarfile.TarFile:
-        tar_path = str(tar_path)
+        tar_path = str(self._resolve_path(tar_path))
         archive = self._archives.get(tar_path)
         if archive is None:
             archive = tarfile.open(tar_path, "r")
@@ -104,4 +116,3 @@ class ECG3Datasets:
 
     def __del__(self) -> None:
         self.close()
-

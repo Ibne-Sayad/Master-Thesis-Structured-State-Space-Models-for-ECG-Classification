@@ -66,6 +66,45 @@ It loads each `.npz` signal directly from `signals.tar` using Python's tarfile s
 - sampling frequency
 - record metadata
 
+Quickly verify that the tar-based loader can read all official splits:
+
+```powershell
+python scripts/smoke_test_dataset.py
+```
+
+## Baseline Models
+
+The first standalone baselines are:
+
+- LSTM: `src/models/lstm.py`
+- 1D-ResNet: `src/models/resnet1d.py`
+
+Both models expect ECG tensors shaped:
+
+```text
+[batch, channels, time] = [B, 12, 1000]
+```
+
+and return six multi-label logits:
+
+```text
+[NORM, MI, STTC, CD, HYP, OTHER]
+```
+
+Run a small smoke training job:
+
+```powershell
+python src/training/train.py --model lstm --epochs 1 --max-train-samples 64 --max-val-samples 64
+python src/training/train.py --model resnet1d --epochs 1 --max-train-samples 64 --max-val-samples 64
+```
+
+Run a full baseline training job:
+
+```powershell
+python src/training/train.py --model lstm
+python src/training/train.py --model resnet1d
+```
+
 ## Analysis Notebook
 
 Dataset representation and exploratory analysis live in:
@@ -83,4 +122,3 @@ The notebook includes:
 - demographic summaries
 - tar-based signal checks
 - example 12-lead ECG plot
-
