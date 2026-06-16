@@ -1,4 +1,4 @@
-"""Train LSTM or 1D-ResNet baselines on ECG 3 Datasets."""
+"""Train ECG baseline models on ECG 3 Datasets."""
 
 from __future__ import annotations
 
@@ -19,19 +19,34 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.datasets.ecg_3_datasets import ECG3Datasets
-from src.models import LSTMClassifier, ResNet1DClassifier
+from src.models import (
+    AutoformerClassifier,
+    LSTMClassifier,
+    MambaClassifier,
+    MambaLSTMClassifier,
+    PatchTSTClassifier,
+    ResNet1DClassifier,
+    ResNet50Classifier,
+)
 from src.training.metrics import multilabel_metrics
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train ECG baseline models.")
     parser.add_argument("--config", default="configs/ecg_3_datasets.yaml")
-    parser.add_argument("--model", choices=["lstm", "resnet1d"], required=True)
+    parser.add_argument(
+        "--model",
+        choices=["autoformer", "lstm", "mamba", "mamba_lstm", "patchtst", "resnet1d", "resnet50"],
+        required=True,
+    )
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--dataset", default=None, help="Optional dataset filter, e.g. ptbxl, cpsc2018, chapman_shaoxing.")
     parser.add_argument("--max-train-samples", type=int, default=None)
     parser.add_argument("--max-val-samples", type=int, default=None)
+    parser.add_argument("--max-test-samples", type=int, default=None)
     parser.add_argument("--output-dir", default=None)
+    parser.add_argument("--skip-test", action="store_true", help="Skip final test evaluation after training.")
     return parser.parse_args()
 
 
@@ -44,14 +59,45 @@ def device_from_config(value: str) -> torch.device:
 def build_model(config: dict, model_name: str) -> nn.Module:
     data_config = config["data"]
     model_config = config["models"][model_name]
+    if model_name == "autoformer":
+        return AutoformerClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
     if model_name == "lstm":
         return LSTMClassifier(
             input_channels=data_config["channels"],
             num_classes=data_config["num_classes"],
             **model_config,
         )
+    if model_name == "mamba":
+        return MambaClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
+    if model_name == "mamba_lstm":
+        return MambaLSTMClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
+    if model_name == "patchtst":
+        return PatchTSTClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            signal_length=data_config["signal_length"],
+            **model_config,
+        )
     if model_name == "resnet1d":
         return ResNet1DClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
+    if model_name == "resnet50":
+        return ResNet50Classifier(
             input_channels=data_config["channels"],
             num_classes=data_config["num_classes"],
             **model_config,
@@ -65,10 +111,18 @@ def maybe_subset(dataset: ECG3Datasets, max_samples: int | None) -> ECG3Datasets
     return Subset(dataset, range(min(max_samples, len(dataset))))
 
 
-def make_loader(config: dict, split: str, batch_size: int, shuffle: bool, max_samples: int | None) -> DataLoader:
+def make_loader(
+    config: dict,
+    split: str,
+    batch_size: int,
+    shuffle: bool,
+    max_samples: int | None,
+    dataset: str | None = None,
+) -> DataLoader:
     dataset = ECG3Datasets(
         manifest_path=config["data"]["manifest"],
         split=split,
+        dataset=dataset,
         labels=config["data"]["labels"],
         normalize=config["data"].get("normalize", "zscore"),
     )
@@ -133,10 +187,15 @@ def main() -> None:
     batch_size = args.batch_size or training_config["batch_size"]
     device = device_from_config(training_config.get("device", "auto"))
     output_dir = Path(args.output_dir or f"runs/{args.model}")
+    if args.dataset is not None and args.output_dir is None:
+        output_dir = Path("runs") / "phase2" / args.dataset / args.model
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    train_loader = make_loader(config, "train", batch_size, True, args.max_train_samples)
-    val_loader = make_loader(config, "val", batch_size, False, args.max_val_samples)
+    train_loader = make_loader(config, "train", batch_size, True, args.max_train_samples, args.dataset)
+    val_loader = make_loader(config, "val", batch_size, False, args.max_val_samples, args.dataset)
+    test_loader = None
+    if not args.skip_test:
+        test_loader = make_loader(config, "test", batch_size, False, args.max_test_samples, args.dataset)
 
     model = build_model(config, args.model).to(device)
     criterion = nn.BCEWithLogitsLoss()
@@ -147,6 +206,7 @@ def main() -> None:
     )
 
     best_macro_auroc = -float("inf")
+    best_checkpoint_path = output_dir / "best.pt"
     history = []
     for epoch in range(1, epochs + 1):
         train_loss = train_one_epoch(model, train_loader, criterion, optimizer, device)
@@ -166,8 +226,11 @@ def main() -> None:
         )
 
         score = val_metrics["macro_auroc"]
+        should_save_best = not best_checkpoint_path.exists()
         if not np.isnan(score) and score > best_macro_auroc:
+            should_save_best = True
             best_macro_auroc = score
+        if should_save_best:
             torch.save(
                 {
                     "model": model.state_dict(),
@@ -176,7 +239,7 @@ def main() -> None:
                     "epoch": epoch,
                     "val_metrics": val_metrics,
                 },
-                output_dir / "best.pt",
+                best_checkpoint_path,
             )
 
         torch.save(
@@ -197,6 +260,25 @@ def main() -> None:
             file.write(",".join(headers) + "\n")
             for row in history:
                 file.write(",".join(str(row[header]) for header in headers) + "\n")
+
+    if test_loader is not None and best_checkpoint_path.exists():
+        checkpoint = torch.load(best_checkpoint_path, map_location=device)
+        model.load_state_dict(checkpoint["model"])
+        test_metrics = evaluate(model, test_loader, criterion, device, training_config["threshold"])
+        test_record = {
+            "model": args.model,
+            "dataset": args.dataset or "all",
+            "best_epoch": checkpoint["epoch"],
+            **{f"test_{key}": value for key, value in test_metrics.items()},
+        }
+        with (output_dir / "test_metrics.json").open("w", encoding="utf-8") as file:
+            json.dump(test_record, file, indent=2)
+        print(
+            f"test_loss={test_metrics['loss']:.4f} "
+            f"test_macro_f1={test_metrics['macro_f1']:.4f} "
+            f"test_macro_auroc={test_metrics['macro_auroc']:.4f} "
+            f"test_macro_auprc={test_metrics['macro_auprc']:.4f}"
+        )
 
 
 if __name__ == "__main__":

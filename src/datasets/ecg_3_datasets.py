@@ -27,6 +27,7 @@ class ECG3Datasets:
         self,
         manifest_path: str | Path,
         split: str = "train",
+        dataset: str | None = None,
         labels: Iterable[str] = ECG_3_LABEL_COLUMNS,
         normalize: str | None = "zscore",
         channels_first: bool = True,
@@ -37,8 +38,11 @@ class ECG3Datasets:
 
         self.manifest = pd.read_csv(self.manifest_path, dtype={"record_id": str, "patient_id": str}, low_memory=False)
         self.manifest = self.manifest[self.manifest["split"] == split].reset_index(drop=True)
+        if dataset is not None:
+            self.manifest = self.manifest[self.manifest["dataset"] == dataset].reset_index(drop=True)
         if self.manifest.empty:
-            raise ValueError(f"No rows found for split {split!r} in {self.manifest_path}")
+            dataset_text = f" and dataset {dataset!r}" if dataset is not None else ""
+            raise ValueError(f"No rows found for split {split!r}{dataset_text} in {self.manifest_path}")
 
         self.labels = list(labels)
         missing_labels = [label for label in self.labels if label not in self.manifest.columns]
