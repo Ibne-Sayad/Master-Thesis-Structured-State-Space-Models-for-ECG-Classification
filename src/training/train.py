@@ -21,12 +21,14 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.datasets.ecg_3_datasets import ECG3Datasets
 from src.models import (
     AutoformerClassifier,
+    GRUClassifier,
     LSTMClassifier,
     MambaClassifier,
     MambaLSTMClassifier,
     PatchTSTClassifier,
     ResNet1DClassifier,
     ResNet50Classifier,
+    RNNClassifier,
 )
 from src.training.metrics import multilabel_metrics
 
@@ -36,7 +38,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--config", default="configs/ecg_3_datasets.yaml")
     parser.add_argument(
         "--model",
-        choices=["autoformer", "lstm", "mamba", "mamba_lstm", "patchtst", "resnet1d", "resnet50"],
+        choices=["autoformer", "gru", "lstm", "mamba", "mamba_lstm", "patchtst", "resnet1d", "resnet50", "rnn"],
         required=True,
     )
     parser.add_argument("--epochs", type=int, default=None)
@@ -61,6 +63,12 @@ def build_model(config: dict, model_name: str) -> nn.Module:
     model_config = config["models"][model_name]
     if model_name == "autoformer":
         return AutoformerClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
+    if model_name == "gru":
+        return GRUClassifier(
             input_channels=data_config["channels"],
             num_classes=data_config["num_classes"],
             **model_config,
@@ -102,6 +110,12 @@ def build_model(config: dict, model_name: str) -> nn.Module:
             num_classes=data_config["num_classes"],
             **model_config,
         )
+    if model_name == "rnn":
+        return RNNClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
     raise ValueError(f"Unknown model: {model_name}")
 
 
@@ -125,6 +139,8 @@ def make_loader(
         dataset=dataset,
         labels=config["data"]["labels"],
         normalize=config["data"].get("normalize", "zscore"),
+        target_length=config["data"]["signal_length"],
+        expected_channels=config["data"]["channels"],
     )
     dataset_or_subset = maybe_subset(dataset, max_samples)
     return DataLoader(

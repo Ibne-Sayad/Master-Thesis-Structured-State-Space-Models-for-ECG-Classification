@@ -30,6 +30,8 @@ class ECG3Datasets:
         dataset: str | None = None,
         labels: Iterable[str] = ECG_3_LABEL_COLUMNS,
         normalize: str | None = "zscore",
+        target_length: int = 1000,
+        expected_channels: int = 12,
         channels_first: bool = True,
     ) -> None:
         self.manifest_path = Path(manifest_path)
@@ -50,6 +52,8 @@ class ECG3Datasets:
             raise ValueError(f"Manifest is missing label columns: {missing_labels}")
 
         self.normalize = normalize
+        self.target_length = target_length
+        self.expected_channels = expected_channels
         self.channels_first = channels_first
         self._archives: dict[str, tarfile.TarFile] = {}
 
@@ -92,11 +96,34 @@ class ECG3Datasets:
             fs = int(np.asarray(npz["fs"]).item())
         return signal, fs
 
+    def _fix_signal_shape(self, signal: np.ndarray) -> np.ndarray:
+        if signal.ndim != 2:
+            raise ValueError(f"Expected 2D ECG signal, got shape {signal.shape}")
+
+        if signal.shape[1] == self.expected_channels:
+            signal_time_first = signal
+        elif signal.shape[0] == self.expected_channels:
+            signal_time_first = signal.T
+        else:
+            raise ValueError(
+                f"Expected {self.expected_channels} ECG leads, got shape {signal.shape}"
+            )
+
+        length = signal_time_first.shape[0]
+        if length > self.target_length:
+            start = (length - self.target_length) // 2
+            return signal_time_first[start : start + self.target_length]
+        if length < self.target_length:
+            pad_width = self.target_length - length
+            return np.pad(signal_time_first, ((0, pad_width), (0, 0)), mode="constant")
+        return signal_time_first
+
     def __getitem__(self, index: int):
         import torch
 
         row = self.manifest.iloc[index]
         signal, fs = self._load_npz_from_tar(row["tar_path"], row["tar_member"])
+        signal = self._fix_signal_shape(signal)
 
         if self.normalize == "zscore":
             mean = signal.mean(axis=0, keepdims=True)
