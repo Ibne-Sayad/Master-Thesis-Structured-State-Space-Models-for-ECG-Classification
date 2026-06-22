@@ -9,6 +9,8 @@
 # Optional environment overrides:
 #   EPOCHS=1 MAX_TRAIN_SAMPLES=1000 MAX_VAL_SAMPLES=300 MAX_TEST_SAMPLES=300 sbatch scripts/phase2_hpc_single.sh ptbxl lstm
 #   BATCH_SIZE=16 OUTPUT_ROOT=/path/to/runs sbatch scripts/phase2_hpc_single.sh cpsc2018 resnet1d
+#   D_MODEL=256 NUM_LAYERS=6 D_STATE=32 sbatch scripts/phase2_hpc_single.sh ptbxl mamba
+#   HIDDEN_SIZE=256 NUM_LAYERS=3 DROPOUT=0.2 sbatch scripts/phase2_hpc_single.sh ptbxl gru
 
 #SBATCH --job-name=phase2_ecg
 #SBATCH --nodes=1
@@ -26,7 +28,20 @@ MODEL="${2:-lstm}"
 
 CONFIG="${CONFIG:-configs/ecg_3_datasets.yaml}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-runs/phase2}"
-OUTPUT_DIR="${OUTPUT_ROOT}/${DATASET}/${MODEL}"
+
+EXPERIMENT_NAME="${EXPERIMENT_NAME:-${MODEL}}"
+if [[ "${EXPERIMENT_NAME}" == "${MODEL}" && "${MODEL}" == "gru" ]]; then
+  if [[ -n "${HIDDEN_SIZE:-}" || -n "${NUM_LAYERS:-}" || -n "${DROPOUT:-}" || -n "${BIDIRECTIONAL:-}" ]]; then
+    EXPERIMENT_NAME="gru_h${HIDDEN_SIZE:-128}_l${NUM_LAYERS:-2}"
+  fi
+fi
+if [[ "${EXPERIMENT_NAME}" == "${MODEL}" && "${MODEL}" == "mamba" ]]; then
+  if [[ -n "${D_MODEL:-}" || -n "${NUM_LAYERS:-}" || -n "${D_STATE:-}" || -n "${D_CONV:-}" || -n "${EXPAND:-}" || -n "${DROPOUT:-}" ]]; then
+    EXPERIMENT_NAME="mamba_d${D_MODEL:-128}_l${NUM_LAYERS:-4}"
+  fi
+fi
+
+OUTPUT_DIR="${OUTPUT_ROOT}/${DATASET}/${EXPERIMENT_NAME}"
 
 mkdir -p logs "${OUTPUT_DIR}"
 
@@ -37,6 +52,7 @@ echo "user=$(whoami)"
 echo "pwd=$(pwd)"
 echo "dataset=${DATASET}"
 echo "model=${MODEL}"
+echo "experiment_name=${EXPERIMENT_NAME}"
 echo "config=${CONFIG}"
 echo "output_dir=${OUTPUT_DIR}"
 echo "SLURM_JOB_ID=${SLURM_JOB_ID:-none}"
@@ -83,6 +99,30 @@ if [[ -n "${MAX_VAL_SAMPLES:-}" ]]; then
 fi
 if [[ -n "${MAX_TEST_SAMPLES:-}" ]]; then
   COMMAND+=(--max-test-samples "${MAX_TEST_SAMPLES}")
+fi
+if [[ -n "${HIDDEN_SIZE:-}" ]]; then
+  COMMAND+=(--hidden-size "${HIDDEN_SIZE}")
+fi
+if [[ -n "${NUM_LAYERS:-}" ]]; then
+  COMMAND+=(--num-layers "${NUM_LAYERS}")
+fi
+if [[ -n "${DROPOUT:-}" ]]; then
+  COMMAND+=(--dropout "${DROPOUT}")
+fi
+if [[ -n "${BIDIRECTIONAL:-}" ]]; then
+  COMMAND+=(--bidirectional "${BIDIRECTIONAL}")
+fi
+if [[ -n "${D_MODEL:-}" ]]; then
+  COMMAND+=(--d-model "${D_MODEL}")
+fi
+if [[ -n "${D_STATE:-}" ]]; then
+  COMMAND+=(--d-state "${D_STATE}")
+fi
+if [[ -n "${D_CONV:-}" ]]; then
+  COMMAND+=(--d-conv "${D_CONV}")
+fi
+if [[ -n "${EXPAND:-}" ]]; then
+  COMMAND+=(--expand "${EXPAND}")
 fi
 
 echo "=== Training command ==="

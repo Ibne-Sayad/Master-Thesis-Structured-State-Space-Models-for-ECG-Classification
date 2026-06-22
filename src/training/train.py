@@ -30,6 +30,12 @@ from src.models import (
     ResNet50Classifier,
     RNNClassifier,
 )
+from src.training.architecture_overrides import (
+    add_architecture_override_args,
+    apply_architecture_overrides,
+    architecture_experiment_name,
+    architecture_override_values,
+)
 from src.training.metrics import multilabel_metrics
 
 
@@ -49,6 +55,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-test-samples", type=int, default=None)
     parser.add_argument("--output-dir", default=None)
     parser.add_argument("--skip-test", action="store_true", help="Skip final test evaluation after training.")
+    add_architecture_override_args(parser)
     return parser.parse_args()
 
 
@@ -198,14 +205,24 @@ def main() -> None:
     with Path(args.config).open("r", encoding="utf-8") as file:
         config = yaml.safe_load(file)
 
+    architecture_overrides = architecture_override_values(args)
+    config = apply_architecture_overrides(config, args.model, architecture_overrides)
+    experiment_name = architecture_experiment_name(
+        args.model,
+        config["models"][args.model],
+        include_suffix=bool(architecture_overrides),
+    )
+
     training_config = config["training"]
-    epochs = args.epochs or training_config["epochs"]
-    batch_size = args.batch_size or training_config["batch_size"]
+    epochs = args.epochs if args.epochs is not None else training_config["epochs"]
+    batch_size = args.batch_size if args.batch_size is not None else training_config["batch_size"]
     device = device_from_config(training_config.get("device", "auto"))
-    output_dir = Path(args.output_dir or f"runs/{args.model}")
+    output_dir = Path(args.output_dir or f"runs/{experiment_name}")
     if args.dataset is not None and args.output_dir is None:
-        output_dir = Path("runs") / "phase2" / args.dataset / args.model
+        output_dir = Path("runs") / "phase2" / args.dataset / experiment_name
     output_dir.mkdir(parents=True, exist_ok=True)
+    with (output_dir / "config_used.yaml").open("w", encoding="utf-8") as file:
+        yaml.safe_dump(config, file, sort_keys=False)
 
     train_loader = make_loader(config, "train", batch_size, True, args.max_train_samples, args.dataset)
     val_loader = make_loader(config, "val", batch_size, False, args.max_val_samples, args.dataset)
@@ -252,6 +269,8 @@ def main() -> None:
                     "model": model.state_dict(),
                     "config": config,
                     "model_name": args.model,
+                    "experiment_name": experiment_name,
+                    "architecture_overrides": architecture_overrides,
                     "epoch": epoch,
                     "val_metrics": val_metrics,
                 },
@@ -263,6 +282,8 @@ def main() -> None:
                 "model": model.state_dict(),
                 "config": config,
                 "model_name": args.model,
+                "experiment_name": experiment_name,
+                "architecture_overrides": architecture_overrides,
                 "epoch": epoch,
                 "val_metrics": val_metrics,
             },
@@ -276,6 +297,11 @@ def main() -> None:
             file.write(",".join(headers) + "\n")
             for row in history:
                 file.write(",".join(str(row[header]) for header in headers) + "\n")
+        with (output_dir / "train_history.csv").open("w", encoding="utf-8") as file:
+            headers = list(history[0])
+            file.write(",".join(headers) + "\n")
+            for row in history:
+                file.write(",".join(str(row[header]) for header in headers) + "\n")
 
     if test_loader is not None and best_checkpoint_path.exists():
         checkpoint = torch.load(best_checkpoint_path, map_location=device)
@@ -283,7 +309,10 @@ def main() -> None:
         test_metrics = evaluate(model, test_loader, criterion, device, training_config["threshold"])
         test_record = {
             "model": args.model,
+            "experiment_name": experiment_name,
             "dataset": args.dataset or "all",
+            "architecture": config["models"][args.model],
+            "architecture_overrides": architecture_overrides,
             "best_epoch": checkpoint["epoch"],
             **{f"test_{key}": value for key, value in test_metrics.items()},
         }

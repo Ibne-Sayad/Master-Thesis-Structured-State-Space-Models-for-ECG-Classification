@@ -126,12 +126,14 @@ def evaluate_model(
         raise FileNotFoundError(f"Missing checkpoint: {checkpoint_path}")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = build_model(config, model_name).to(device)
     checkpoint = torch.load(checkpoint_path, map_location=device)
+    run_config = checkpoint.get("config", config)
+    base_model_name = checkpoint.get("model_name", model_name)
+    model = build_model(run_config, base_model_name).to(device)
     model.load_state_dict(checkpoint["model"])
 
-    val_loader = make_loader(config, "val", dataset_name, batch_size)
-    test_loader = make_loader(config, "test", dataset_name, batch_size)
+    val_loader = make_loader(run_config, "val", dataset_name, batch_size)
+    test_loader = make_loader(run_config, "test", dataset_name, batch_size)
     val_logits, val_targets = collect_logits(model, val_loader, device)
     test_logits, test_targets = collect_logits(model, test_loader, device)
 
@@ -140,8 +142,10 @@ def evaluate_model(
     tuned_metrics = multilabel_metrics(test_targets, test_logits, threshold=global_threshold)
 
     result = {
-        "model": model_name,
+        "model": base_model_name,
+        "experiment_name": checkpoint.get("experiment_name", run_dir.name),
         "dataset": dataset_name,
+        "architecture": run_config["models"][base_model_name],
         "best_epoch": int(checkpoint["epoch"]),
         "default_threshold": 0.5,
         "tuned_global_threshold": global_threshold,
@@ -180,6 +184,7 @@ def write_summary(path: Path, rows: list[dict[str, str | int | float]]) -> None:
     headers = [
         "dataset",
         "model",
+        "experiment_name",
         "best_epoch",
         "default_threshold",
         "tuned_global_threshold",

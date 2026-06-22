@@ -113,8 +113,9 @@ def main() -> None:
         if not checkpoint_path.exists():
             raise FileNotFoundError(f"Missing checkpoint: {checkpoint_path}")
 
-        model = build_model(config, model_name).to(device)
         checkpoint = torch.load(checkpoint_path, map_location=device)
+        run_config = checkpoint.get("config", config)
+        model = build_model(run_config, model_name).to(device)
         model.load_state_dict(checkpoint["model"])
 
         embeddings, targets, record_ids, patient_ids = collect_embeddings(model_name, model, loader, device)
@@ -126,10 +127,11 @@ def main() -> None:
             record_ids=record_ids,
             patient_ids=patient_ids,
             class_names=np.asarray(CLASS_NAMES),
-            label_columns=np.asarray(config["data"]["labels"]),
+            label_columns=np.asarray(run_config["data"]["labels"]),
             dataset=args.dataset,
             split=args.split,
             model=model_name,
+            experiment_name=checkpoint.get("experiment_name", checkpoint_path.parent.name),
             checkpoint=str(checkpoint_path),
             best_epoch=checkpoint.get("epoch", -1),
         )

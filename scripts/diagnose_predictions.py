@@ -38,17 +38,19 @@ def main() -> None:
         config = yaml.safe_load(file)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = build_model(config, args.model).to(device)
     checkpoint = torch.load(Path(args.run_dir) / "best.pt", map_location=device)
+    run_config = checkpoint.get("config", config)
+    base_model_name = checkpoint.get("model_name", args.model)
+    model = build_model(run_config, base_model_name).to(device)
     model.load_state_dict(checkpoint["model"])
     model.eval()
 
     dataset = ECG3Datasets(
-        manifest_path=config["data"]["manifest"],
+        manifest_path=run_config["data"]["manifest"],
         split=args.split,
         dataset=args.dataset,
-        labels=config["data"]["labels"],
-        normalize=config["data"].get("normalize", "zscore"),
+        labels=run_config["data"]["labels"],
+        normalize=run_config["data"].get("normalize", "zscore"),
     )
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=0)
 
@@ -64,10 +66,11 @@ def main() -> None:
     targets = np.concatenate(target_batches, axis=0)
     probabilities = 1.0 / (1.0 + np.exp(-logits))
     predictions = (probabilities >= args.threshold).astype(int)
-    labels = [label.replace("diagnostic_superclass__", "") for label in config["data"]["labels"]]
+    labels = [label.replace("diagnostic_superclass__", "") for label in run_config["data"]["labels"]]
 
     print(f"samples={len(dataset)}")
-    print(f"model={args.model}")
+    print(f"model={base_model_name}")
+    print(f"experiment_name={checkpoint.get('experiment_name', Path(args.run_dir).name)}")
     print(f"dataset={args.dataset}")
     print(f"split={args.split}")
     print(f"best_epoch={checkpoint['epoch']}")

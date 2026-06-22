@@ -37,17 +37,24 @@ def main() -> None:
     with Path(args.config).open("r", encoding="utf-8") as file:
         config = yaml.safe_load(file)
 
-    training_config = config["training"]
+    checkpoint_path = Path(args.checkpoint)
+    checkpoint = torch.load(checkpoint_path, map_location="cpu")
+    run_config = checkpoint.get("config", config)
+
+    training_config = run_config["training"]
     batch_size = args.batch_size or training_config["batch_size"]
     device = device_from_config(training_config.get("device", "auto"))
+    checkpoint = torch.load(checkpoint_path, map_location=device)
+    run_config = checkpoint.get("config", run_config)
+    base_model_name = checkpoint.get("model_name", args.model)
 
     loader = DataLoader(
         ECG3Datasets(
-            manifest_path=config["data"]["manifest"],
+            manifest_path=run_config["data"]["manifest"],
             split=args.split,
             dataset=args.dataset,
-            labels=config["data"]["labels"],
-            normalize=config["data"].get("normalize", "zscore"),
+            labels=run_config["data"]["labels"],
+            normalize=run_config["data"].get("normalize", "zscore"),
         ),
         batch_size=batch_size,
         shuffle=False,
@@ -55,18 +62,18 @@ def main() -> None:
         pin_memory=torch.cuda.is_available(),
     )
 
-    model = build_model(config, args.model).to(device)
-    checkpoint_path = Path(args.checkpoint)
-    checkpoint = torch.load(checkpoint_path, map_location=device)
+    model = build_model(run_config, base_model_name).to(device)
     model.load_state_dict(checkpoint["model"])
 
     criterion = nn.BCEWithLogitsLoss()
     metrics = evaluate(model, loader, criterion, device, training_config["threshold"])
     result = {
-        "model": args.model,
+        "model": base_model_name,
+        "experiment_name": checkpoint.get("experiment_name", checkpoint_path.parent.name),
         "dataset": args.dataset,
         "split": args.split,
         "checkpoint": str(checkpoint_path),
+        "architecture": run_config["models"][base_model_name],
         "best_epoch": checkpoint.get("epoch"),
         **{f"{args.split}_{key}": value for key, value in metrics.items()},
     }
