@@ -37,7 +37,7 @@ if [[ "${EXPERIMENT_NAME}" == "${MODEL}" && "${MODEL}" == "gru" ]]; then
 fi
 if [[ "${EXPERIMENT_NAME}" == "${MODEL}" && "${MODEL}" == "mamba" ]]; then
   if [[ -n "${D_MODEL:-}" || -n "${NUM_LAYERS:-}" || -n "${D_STATE:-}" || -n "${D_CONV:-}" || -n "${EXPAND:-}" || -n "${DROPOUT:-}" ]]; then
-    EXPERIMENT_NAME="mamba_d${D_MODEL:-128}_l${NUM_LAYERS:-4}"
+    EXPERIMENT_NAME="mamba_d${D_MODEL:-128}_l${NUM_LAYERS:-4}_s${D_STATE:-16}"
   fi
 fi
 

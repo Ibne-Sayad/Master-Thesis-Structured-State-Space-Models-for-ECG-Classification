@@ -68,5 +68,5 @@ def architecture_experiment_name(model_name: str, model_config: dict, include_su
     if model_name == "gru":
         return f"gru_h{model_config['hidden_size']}_l{model_config['num_layers']}"
     if model_name == "mamba":
-        return f"mamba_d{model_config['d_model']}_l{model_config['num_layers']}"
+        return f"mamba_d{model_config['d_model']}_l{model_config['num_layers']}_s{model_config['d_state']}"
     return model_name
