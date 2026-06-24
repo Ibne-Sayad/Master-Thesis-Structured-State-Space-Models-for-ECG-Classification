@@ -27,7 +27,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Render PCA and t-SNE plots for ECG latent embeddings.")
     parser.add_argument("--embedding-dir", default="results/embeddings")
     parser.add_argument("--dataset", default="ptbxl")
-    parser.add_argument("--models", nargs="+", default=["mamba", "resnet1d"], choices=["mamba", "resnet1d"])
+    parser.add_argument("--models", nargs="+", default=["mamba", "resnet1d"], choices=["gru", "mamba", "resnet1d"])
     parser.add_argument("--split", default="test")
     parser.add_argument("--output-dir", default="results/figures")
     parser.add_argument("--dpi", type=int, default=300)

@@ -19,15 +19,22 @@ from src.training.train import build_model, device_from_config, make_loader
 
 
 CLASS_NAMES = ["NORM", "MI", "STTC", "CD", "HYP", "OTHER"]
-SUPPORTED_MODELS = ("mamba", "resnet1d")
+SUPPORTED_MODELS = ("gru", "mamba", "resnet1d")
+DEFAULT_MODELS = ("mamba", "resnet1d")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Extract test-split latent embeddings for ECG classifiers.")
     parser.add_argument("--config", default="configs/ecg_3_datasets.yaml")
     parser.add_argument("--dataset", default="ptbxl", choices=["ptbxl", "chapman_shaoxing", "cpsc2018"])
-    parser.add_argument("--models", nargs="+", default=list(SUPPORTED_MODELS), choices=SUPPORTED_MODELS)
+    parser.add_argument("--models", nargs="+", default=list(DEFAULT_MODELS), choices=SUPPORTED_MODELS)
     parser.add_argument("--checkpoint-root", default="runs/phase2")
+    parser.add_argument(
+        "--checkpoint-paths",
+        nargs="*",
+        default=[],
+        help="Optional explicit checkpoints as model=path entries.",
+    )
     parser.add_argument("--split", default="test")
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--max-samples", type=int, default=None)
@@ -52,7 +59,18 @@ def resnet1d_features(model: torch.nn.Module, signals: torch.Tensor) -> torch.Te
     return model.pool(x).squeeze(-1)
 
 
+def gru_features(model: torch.nn.Module, signals: torch.Tensor) -> torch.Tensor:
+    """Return the hidden representation before GRU's classifier."""
+    x = signals.transpose(1, 2)
+    _, hidden = model.gru(x)
+    if model.gru.bidirectional:
+        return torch.cat([hidden[-2], hidden[-1]], dim=1)
+    return hidden[-1]
+
+
 def extract_features(model_name: str, model: torch.nn.Module, signals: torch.Tensor) -> torch.Tensor:
+    if model_name == "gru":
+        return gru_features(model, signals)
     if model_name == "mamba":
         return mamba_features(model, signals)
     if model_name == "resnet1d":
@@ -98,6 +116,12 @@ def main() -> None:
     device = torch.device(args.device) if args.device else device_from_config(config["training"].get("device", "auto"))
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint_paths = {}
+    for item in args.checkpoint_paths:
+        if "=" not in item:
+            raise ValueError(f"Expected model=path checkpoint entry, got: {item}")
+        model_name, checkpoint_path = item.split("=", 1)
+        checkpoint_paths[model_name] = Path(checkpoint_path)
 
     loader = make_loader(
         config=config,
@@ -109,7 +133,10 @@ def main() -> None:
     )
 
     for model_name in args.models:
-        checkpoint_path = Path(args.checkpoint_root) / args.dataset / model_name / "best.pt"
+        checkpoint_path = checkpoint_paths.get(
+            model_name,
+            Path(args.checkpoint_root) / args.dataset / model_name / "best.pt",
+        )
         if not checkpoint_path.exists():
             raise FileNotFoundError(f"Missing checkpoint: {checkpoint_path}")
 
