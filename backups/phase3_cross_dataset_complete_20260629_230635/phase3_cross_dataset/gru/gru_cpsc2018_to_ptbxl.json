@@ -1,0 +1,19 @@
+{
+  "model": "gru",
+  "experiment_name": "gru_h128_l3",
+  "dataset": "ptbxl",
+  "split": "test",
+  "checkpoint": "results/architecture_search/cpsc2018/gru_h128_l3/best.pt",
+  "architecture": {
+    "hidden_size": 128,
+    "num_layers": 3,
+    "dropout": 0.2,
+    "bidirectional": true
+  },
+  "best_epoch": 10,
+  "test_macro_f1": 0.35865908668916036,
+  "test_micro_f1": 0.4987042253521127,
+  "test_macro_auroc": 0.7235896111686335,
+  "test_macro_auprc": 0.4640268930006557,
+  "test_loss": 0.47808466063396243
+}
