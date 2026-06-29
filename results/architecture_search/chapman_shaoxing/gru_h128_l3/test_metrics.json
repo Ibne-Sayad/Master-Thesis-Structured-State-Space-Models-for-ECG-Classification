@@ -1,0 +1,22 @@
+{
+  "model": "gru",
+  "experiment_name": "gru_h128_l3",
+  "dataset": "chapman_shaoxing",
+  "architecture": {
+    "hidden_size": 128,
+    "num_layers": 3,
+    "dropout": 0.2,
+    "bidirectional": true
+  },
+  "architecture_overrides": {
+    "dropout": 0.2,
+    "hidden_size": 128,
+    "num_layers": 3
+  },
+  "best_epoch": 9,
+  "test_macro_f1": 0.4959363911345605,
+  "test_micro_f1": 0.7481101746459293,
+  "test_macro_auroc": 0.9253531514304846,
+  "test_macro_auprc": 0.594017780129254,
+  "test_loss": 0.14332509468305596
+}

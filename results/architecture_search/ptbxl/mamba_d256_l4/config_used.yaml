@@ -1,0 +1,97 @@
+data:
+  manifest: data/processed/ecg_3_datasets/manifest.csv
+  signals_tar: data/signals.tar
+  labels:
+  - diagnostic_superclass__NORM
+  - diagnostic_superclass__MI
+  - diagnostic_superclass__STTC
+  - diagnostic_superclass__CD
+  - diagnostic_superclass__HYP
+  - diagnostic_superclass__OTHER
+  num_classes: 6
+  channels: 12
+  signal_length: 1000
+  normalize: zscore
+training:
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 0
+  threshold: 0.5
+  device: auto
+phase2:
+  datasets:
+  - chapman_shaoxing
+  - cpsc2018
+  - ptbxl
+  models:
+  - resnet1d
+  - resnet50
+  - lstm
+  - mamba
+  - patchtst
+  - autoformer
+  - mamba_lstm
+models:
+  autoformer:
+    d_model: 128
+    num_layers: 3
+    num_heads: 8
+    dim_feedforward: 256
+    moving_avg: 25
+    factor: 1.0
+    dropout: 0.2
+  gru:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    bidirectional: true
+  lstm:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    bidirectional: true
+  mamba:
+    d_model: 256
+    num_layers: 4
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    dt_rank: 16
+    dropout: 0.2
+  mamba_lstm:
+    d_model: 128
+    mamba_layers: 3
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    dt_rank: 16
+    lstm_hidden_size: 128
+    lstm_layers: 1
+    bidirectional: true
+    dropout: 0.2
+  patchtst:
+    patch_length: 50
+    stride: 25
+    d_model: 128
+    num_layers: 3
+    num_heads: 8
+    dim_feedforward: 256
+    dropout: 0.2
+  resnet1d:
+    base_channels: 64
+    blocks_per_stage:
+    - 2
+    - 2
+    - 2
+    - 2
+    dropout: 0.2
+  resnet50:
+    base_channels: 64
+    dropout: 0.2
+  rnn:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    bidirectional: true

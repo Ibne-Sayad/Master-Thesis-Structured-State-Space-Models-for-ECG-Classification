@@ -1,0 +1,22 @@
+{
+  "model": "gru",
+  "experiment_name": "gru_h128_l3",
+  "dataset": "cpsc2018",
+  "architecture": {
+    "hidden_size": 128,
+    "num_layers": 3,
+    "dropout": 0.2,
+    "bidirectional": true
+  },
+  "architecture_overrides": {
+    "dropout": 0.2,
+    "hidden_size": 128,
+    "num_layers": 3
+  },
+  "best_epoch": 10,
+  "test_macro_f1": 0.5609688491011108,
+  "test_micro_f1": 0.7158163265306122,
+  "test_macro_auroc": 0.8882789385732934,
+  "test_macro_auprc": 0.6353635558259674,
+  "test_loss": 0.23658990573478578
+}

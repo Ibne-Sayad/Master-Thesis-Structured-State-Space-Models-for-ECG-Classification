@@ -1,0 +1,26 @@
+{
+  "model": "mamba",
+  "experiment_name": "mamba_d256_l4",
+  "dataset": "ptbxl",
+  "architecture": {
+    "d_model": 256,
+    "num_layers": 4,
+    "d_state": 16,
+    "d_conv": 4,
+    "expand": 2,
+    "dt_rank": 16,
+    "dropout": 0.2
+  },
+  "architecture_overrides": {
+    "d_model": 256,
+    "d_state": 16,
+    "dropout": 0.2,
+    "num_layers": 4
+  },
+  "best_epoch": 9,
+  "test_macro_f1": 0.5756100602412833,
+  "test_micro_f1": 0.7448316597755463,
+  "test_macro_auroc": 0.8995393371554954,
+  "test_macro_auprc": 0.6598168225344377,
+  "test_loss": 0.25508889753874986
+}

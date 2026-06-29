@@ -1,0 +1,26 @@
+{
+  "model": "mamba",
+  "experiment_name": "mamba_d128_l6_s16",
+  "dataset": "cpsc2018",
+  "architecture": {
+    "d_model": 128,
+    "num_layers": 6,
+    "d_state": 16,
+    "d_conv": 4,
+    "expand": 2,
+    "dt_rank": 16,
+    "dropout": 0.2
+  },
+  "architecture_overrides": {
+    "d_model": 128,
+    "d_state": 16,
+    "dropout": 0.2,
+    "num_layers": 6
+  },
+  "best_epoch": 9,
+  "test_macro_f1": 0.5211556323089471,
+  "test_micro_f1": 0.6907894736842105,
+  "test_macro_auroc": 0.8743011862987169,
+  "test_macro_auprc": 0.5887997652934612,
+  "test_loss": 0.2560357264928611
+}

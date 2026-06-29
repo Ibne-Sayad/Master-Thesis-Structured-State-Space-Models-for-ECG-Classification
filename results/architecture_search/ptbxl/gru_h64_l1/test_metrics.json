@@ -1,0 +1,22 @@
+{
+  "model": "gru",
+  "experiment_name": "gru_h64_l1",
+  "dataset": "ptbxl",
+  "architecture": {
+    "hidden_size": 64,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "bidirectional": true
+  },
+  "architecture_overrides": {
+    "dropout": 0.1,
+    "hidden_size": 64,
+    "num_layers": 1
+  },
+  "best_epoch": 10,
+  "test_macro_f1": 0.5289548918983195,
+  "test_micro_f1": 0.7201687424668541,
+  "test_macro_auroc": 0.8228897816285968,
+  "test_macro_auprc": 0.6033462011051913,
+  "test_loss": 0.2643665498389901
+}
