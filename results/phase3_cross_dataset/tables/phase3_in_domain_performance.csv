@@ -1,0 +1,7 @@
+model,source_dataset,target_dataset,macro_f1,micro_f1,macro_auroc,macro_auprc,loss,json_path
+mamba,ptbxl,ptbxl,0.5797782714891172,0.7493500240731825,0.9030301745040852,0.6656766638746164,0.2499677357123278,results/phase3_cross_dataset/mamba/mamba_ptbxl_to_ptbxl.json
+mamba,cpsc2018,cpsc2018,0.5211556323089471,0.6907894736842105,0.8743011862987169,0.5887997652934612,0.2560357264928611,results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_cpsc2018.json
+mamba,chapman_shaoxing,chapman_shaoxing,0.5365349533575763,0.7346258443723134,0.917887370850243,0.569758513102603,0.1519276845551804,results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_chapman_shaoxing.json
+gru,ptbxl,ptbxl,0.5708198385709492,0.7473973679041446,0.8891591106119617,0.6438463779013084,0.2395951553826214,results/phase3_cross_dataset/gru/gru_ptbxl_to_ptbxl.json
+gru,cpsc2018,cpsc2018,0.5609688491011108,0.7158163265306122,0.8882789385732934,0.6353635558259674,0.2365899057347857,results/phase3_cross_dataset/gru/gru_cpsc2018_to_cpsc2018.json
+gru,chapman_shaoxing,chapman_shaoxing,0.4959363911345605,0.7481101746459293,0.9253531514304846,0.594017780129254,0.1433250946830559,results/phase3_cross_dataset/gru/gru_chapman_shaoxing_to_chapman_shaoxing.json

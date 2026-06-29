@@ -1,0 +1,10 @@
+model,source_dataset,target_dataset,macro_f1,micro_f1,macro_auroc,macro_auprc,loss,json_path
+mamba,chapman_shaoxing,chapman_shaoxing,0.5365349533575763,0.7346258443723134,0.917887370850243,0.569758513102603,0.1519276845551804,results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_chapman_shaoxing.json
+mamba,chapman_shaoxing,cpsc2018,0.359960549765735,0.4914853358561968,0.7674827996515154,0.4284947017939054,0.5979732459272337,results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_cpsc2018.json
+mamba,chapman_shaoxing,ptbxl,0.3870107342619773,0.5592508879560866,0.8192858603131697,0.5091013808744503,0.6282685650015121,results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_ptbxl.json
+mamba,cpsc2018,chapman_shaoxing,0.2261471911898304,0.34175776125929164,0.7034907721105802,0.2502477168336003,0.3832832406673633,results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_chapman_shaoxing.json
+mamba,cpsc2018,cpsc2018,0.5211556323089471,0.6907894736842105,0.8743011862987169,0.5887997652934612,0.2560357264928611,results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_cpsc2018.json
+mamba,cpsc2018,ptbxl,0.36103622759869736,0.5025363544132567,0.7417426723877779,0.5025406489102365,0.46489294845726786,results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_ptbxl.json
+mamba,ptbxl,chapman_shaoxing,0.31482056420442667,0.4748689090676557,0.7602248453343887,0.32968332338085854,0.4307762420652579,results/phase3_cross_dataset/mamba/mamba_ptbxl_to_chapman_shaoxing.json
+mamba,ptbxl,cpsc2018,0.3953211196726447,0.509098603470165,0.7563562543244456,0.43205844467579285,0.5718171083062017,results/phase3_cross_dataset/mamba/mamba_ptbxl_to_cpsc2018.json
+mamba,ptbxl,ptbxl,0.5797782714891172,0.7493500240731825,0.9030301745040851,0.6656766638746164,0.2499677357123278,results/phase3_cross_dataset/mamba/mamba_ptbxl_to_ptbxl.json

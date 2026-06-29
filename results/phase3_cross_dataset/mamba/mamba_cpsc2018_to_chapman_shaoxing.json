@@ -1,0 +1,22 @@
+{
+  "model": "mamba",
+  "experiment_name": "mamba_d128_l6_s16",
+  "dataset": "chapman_shaoxing",
+  "split": "test",
+  "checkpoint": "results/architecture_search/cpsc2018/mamba_d128_l6_s16/best.pt",
+  "architecture": {
+    "d_model": 128,
+    "num_layers": 6,
+    "d_state": 16,
+    "d_conv": 4,
+    "expand": 2,
+    "dt_rank": 16,
+    "dropout": 0.2
+  },
+  "best_epoch": 9,
+  "test_macro_f1": 0.2261471911898304,
+  "test_micro_f1": 0.34175776125929164,
+  "test_macro_auroc": 0.7034907721105802,
+  "test_macro_auprc": 0.2502477168336003,
+  "test_loss": 0.3832832406673633
+}
