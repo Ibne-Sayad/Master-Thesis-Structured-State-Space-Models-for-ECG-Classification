@@ -1,4 +1,4 @@
-# Structured State Space Models for Cross-Dataset ECG Classification
+# Structured State Space Models for Cardiovascular Disease Classification using ECG Signals
 
 ## Overview
 
@@ -269,14 +269,16 @@ GPU jobs require a CUDA-compatible PyTorch installation appropriate for the clus
 
 ## Citation
 
-If this repository contributes to published work, replace the placeholders below with the final thesis metadata:
+Please cite this work as:
 
 ```bibtex
-@mastersthesis{author_year_mamba_ecg,
-  author = {Author Name},
-  title  = {Structured State Space Models for Cross-Dataset ECG Classification},
-  school = {University Name},
-  year   = {Year}
+@mastersthesis{sayad_2026_mamba_ecg,
+  author = {Ibne Sayad},
+  title  = {Structured State Space Models for Cardiovascular Disease Classification using ECG Signals},
+  school = {Friedrich-Alexander-Universität Erlangen-Nürnberg},
+  type   = {Forschungspraktikum in Computer Science},
+  year   = {2026},
+  note   = {Lehrstuhl für Mustererkennung (Informatik 5), Department Informatik. Advisor: Dr.-Ing. Tomás Arias Vergara. Project period: July--November 2026}
 }
 ```
 
