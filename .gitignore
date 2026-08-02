@@ -11,6 +11,13 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
+# Test and analysis caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
 # Local data files
 data/metadata.csv
 data/split_manifest.csv
@@ -21,4 +28,19 @@ data/processed/
 runs/
 outputs/
 *.log
+logs/**/*.out
+logs/**/*.err
+slurm-*.out
+**/.job.lock
 
+# Editor and OS artifacts
+.agents/
+.DS_Store
+Thumbs.db
+*.bak
+*.orig
+*.swp
+*.swo
+*.temp
+*.tmp
+*~
