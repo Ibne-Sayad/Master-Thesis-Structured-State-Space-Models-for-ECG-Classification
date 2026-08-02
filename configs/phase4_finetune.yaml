@@ -1,0 +1,15 @@
+# Phase 4 runs inherit data, training, metrics, and model definitions from this file.
+base_config: configs/ecg_3_datasets.yaml
+
+phase4:
+  mode: finetune
+  # These experiment dimensions are populated by scripts/submit_phase4.sh.
+  # Set them explicitly only when launching scripts/run_phase4_finetune.py directly.
+  model:
+  source_dataset:
+  target_dataset:
+  pretrained_checkpoint:
+  # Percentage of the target training split. Supported examples: 1, 5, 10, 25, 100.
+  target_fraction:
+  random_seed:
+  output_root: runs/phase4

@@ -1,0 +1,9 @@
+checkpoints:
+  mamba:
+    ptbxl: results/architecture_search/ptbxl/mamba_d128_l6/best.pt
+    cpsc2018: results/architecture_search/cpsc2018/mamba_d128_l6_s16/best.pt
+    chapman_shaoxing: results/architecture_search/chapman_shaoxing/mamba_d128_l6_s16/best.pt
+  gru:
+    ptbxl: results/architecture_search/ptbxl/gru_h128_l3/best.pt
+    cpsc2018: results/architecture_search/cpsc2018/gru_h128_l3/best.pt
+    chapman_shaoxing: results/architecture_search/chapman_shaoxing/gru_h128_l3/best.pt
