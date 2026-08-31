@@ -1,0 +1,620 @@
+{
+  "scope": {
+    "phase": 4,
+    "seed": 42,
+    "models": [
+      "gru",
+      "mamba"
+    ],
+    "directions": [
+      "ptbxl_to_cpsc2018",
+      "ptbxl_to_chapman_shaoxing",
+      "cpsc2018_to_ptbxl",
+      "cpsc2018_to_chapman_shaoxing",
+      "chapman_shaoxing_to_ptbxl",
+      "chapman_shaoxing_to_cpsc2018"
+    ],
+    "experiment_count": 30,
+    "note": "Single-seed descriptive analysis; no inferential statistics or significance claims."
+  },
+  "audit": {
+    "status": "PASS_WITH_ANOMALIES",
+    "expected_experiment_count": 30,
+    "discovered_test_metrics_count": 30,
+    "unique_experiment_count": 30,
+    "required_artifact_counts_across_expected_experiments": {
+      "test_metrics.json": 30,
+      "best.pt": 30,
+      "last.pt": 30
+    },
+    "missing_expected_experiments": [],
+    "duplicate_experiments": [],
+    "unexpected_experiments": [],
+    "issue_counts": {
+      "missing_optional_submission_artifact": 2
+    },
+    "issues": [
+      {
+        "category": "missing_optional_submission_artifact",
+        "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/submission_config.yaml",
+        "detail": "submission_config.yaml is absent; core result evidence is present"
+      },
+      {
+        "category": "missing_optional_submission_artifact",
+        "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/submission_metadata.json",
+        "detail": "submission_metadata.json is absent; core result evidence is present"
+      }
+    ]
+  },
+  "mean_macro_f1_across_six_directions": {
+    "10": {
+      "gru": 0.47235399613827017,
+      "mamba": 0.4582244487851265
+    },
+    "100": {
+      "gru": 0.5640004306880112,
+      "mamba": 0.5598485995444955
+    }
+  },
+  "model_comparisons": {
+    "10_percent": [
+      {
+        "source_dataset": "ptbxl",
+        "target_dataset": "cpsc2018",
+        "direction": "ptbxl_to_cpsc2018",
+        "fine_tuning_fraction_percent": 10,
+        "gru_macro_f1": 0.4409877389121108,
+        "mamba_macro_f1": 0.40942800901601334,
+        "mamba_minus_gru_macro_f1": -0.031559729896097455,
+        "gru_macro_auroc": 0.8373221300914199,
+        "mamba_macro_auroc": 0.8210306588259266,
+        "mamba_minus_gru_macro_auroc": -0.01629147126549324,
+        "gru_macro_auprc": 0.5189378922499439,
+        "mamba_macro_auprc": 0.5125938803761173,
+        "mamba_minus_gru_macro_auprc": -0.006344011873826605,
+        "macro_f1_winner": "gru"
+      },
+      {
+        "source_dataset": "ptbxl",
+        "target_dataset": "chapman_shaoxing",
+        "direction": "ptbxl_to_chapman_shaoxing",
+        "fine_tuning_fraction_percent": 10,
+        "gru_macro_f1": 0.3872336649371901,
+        "mamba_macro_f1": 0.3881304806255985,
+        "mamba_minus_gru_macro_f1": 0.0008968156884084366,
+        "gru_macro_auroc": 0.8676645558607602,
+        "mamba_macro_auroc": 0.8618997139469329,
+        "mamba_minus_gru_macro_auroc": -0.005764841913827312,
+        "gru_macro_auprc": 0.4747474324148209,
+        "mamba_macro_auprc": 0.4575523609513366,
+        "mamba_minus_gru_macro_auprc": -0.017195071463484313,
+        "macro_f1_winner": "mamba"
+      },
+      {
+        "source_dataset": "cpsc2018",
+        "target_dataset": "ptbxl",
+        "direction": "cpsc2018_to_ptbxl",
+        "fine_tuning_fraction_percent": 10,
+        "gru_macro_f1": 0.5364429718746785,
+        "mamba_macro_f1": 0.5160114369288997,
+        "mamba_minus_gru_macro_f1": -0.020431534945778762,
+        "gru_macro_auroc": 0.8191372554250861,
+        "mamba_macro_auroc": 0.8152551072339277,
+        "mamba_minus_gru_macro_auroc": -0.0038821481911583966,
+        "gru_macro_auprc": 0.5691448595002464,
+        "mamba_macro_auprc": 0.560491999470003,
+        "mamba_minus_gru_macro_auprc": -0.008652860030243348,
+        "macro_f1_winner": "gru"
+      },
+      {
+        "source_dataset": "cpsc2018",
+        "target_dataset": "chapman_shaoxing",
+        "direction": "cpsc2018_to_chapman_shaoxing",
+        "fine_tuning_fraction_percent": 10,
+        "gru_macro_f1": 0.4222607090043922,
+        "mamba_macro_f1": 0.38771272699159476,
+        "mamba_minus_gru_macro_f1": -0.03454798201279746,
+        "gru_macro_auroc": 0.8703956078133782,
+        "mamba_macro_auroc": 0.8521948768513493,
+        "mamba_minus_gru_macro_auroc": -0.0182007309620289,
+        "gru_macro_auprc": 0.48425757681446496,
+        "mamba_macro_auprc": 0.44148890732406537,
+        "mamba_minus_gru_macro_auprc": -0.04276866949039959,
+        "macro_f1_winner": "gru"
+      },
+      {
+        "source_dataset": "chapman_shaoxing",
+        "target_dataset": "ptbxl",
+        "direction": "chapman_shaoxing_to_ptbxl",
+        "fine_tuning_fraction_percent": 10,
+        "gru_macro_f1": 0.5305711912925984,
+        "mamba_macro_f1": 0.5506256626056175,
+        "mamba_minus_gru_macro_f1": 0.020054471313019073,
+        "gru_macro_auroc": 0.84224957271115,
+        "mamba_macro_auroc": 0.8866418763486662,
+        "mamba_minus_gru_macro_auroc": 0.04439230363751623,
+        "gru_macro_auprc": 0.5790298873338259,
+        "mamba_macro_auprc": 0.6034492622620607,
+        "mamba_minus_gru_macro_auprc": 0.02441937492823487,
+        "macro_f1_winner": "mamba"
+      },
+      {
+        "source_dataset": "chapman_shaoxing",
+        "target_dataset": "cpsc2018",
+        "direction": "chapman_shaoxing_to_cpsc2018",
+        "fine_tuning_fraction_percent": 10,
+        "gru_macro_f1": 0.516627700808651,
+        "mamba_macro_f1": 0.4974383765430353,
+        "mamba_minus_gru_macro_f1": -0.019189324265615648,
+        "gru_macro_auroc": 0.8486961468917436,
+        "mamba_macro_auroc": 0.8251641921133164,
+        "mamba_minus_gru_macro_auroc": -0.023531954778427178,
+        "gru_macro_auprc": 0.580350248318443,
+        "mamba_macro_auprc": 0.541638356812074,
+        "mamba_minus_gru_macro_auprc": -0.038711891506369,
+        "macro_f1_winner": "gru"
+      }
+    ],
+    "100_percent": [
+      {
+        "source_dataset": "ptbxl",
+        "target_dataset": "cpsc2018",
+        "direction": "ptbxl_to_cpsc2018",
+        "fine_tuning_fraction_percent": 100,
+        "gru_macro_f1": 0.584836744222486,
+        "mamba_macro_f1": 0.5194871380409379,
+        "mamba_minus_gru_macro_f1": -0.06534960618154806,
+        "gru_macro_auroc": 0.9017939146525471,
+        "mamba_macro_auroc": 0.879976930095388,
+        "mamba_minus_gru_macro_auroc": -0.02181698455715908,
+        "gru_macro_auprc": 0.6410424323785731,
+        "mamba_macro_auprc": 0.5891289375355316,
+        "mamba_minus_gru_macro_auprc": -0.05191349484304142,
+        "macro_f1_winner": "gru"
+      },
+      {
+        "source_dataset": "ptbxl",
+        "target_dataset": "chapman_shaoxing",
+        "direction": "ptbxl_to_chapman_shaoxing",
+        "fine_tuning_fraction_percent": 100,
+        "gru_macro_f1": 0.5225199037341184,
+        "mamba_macro_f1": 0.5192951159617407,
+        "mamba_minus_gru_macro_f1": -0.0032247877723776686,
+        "gru_macro_auroc": 0.92758852202107,
+        "mamba_macro_auroc": 0.912136855955373,
+        "mamba_minus_gru_macro_auroc": -0.015451666065697034,
+        "gru_macro_auprc": 0.6001201753492019,
+        "mamba_macro_auprc": 0.5536659935911247,
+        "mamba_minus_gru_macro_auprc": -0.04645418175807725,
+        "macro_f1_winner": "gru"
+      },
+      {
+        "source_dataset": "cpsc2018",
+        "target_dataset": "ptbxl",
+        "direction": "cpsc2018_to_ptbxl",
+        "fine_tuning_fraction_percent": 100,
+        "gru_macro_f1": 0.5788934854036931,
+        "mamba_macro_f1": 0.5965877346415253,
+        "mamba_minus_gru_macro_f1": 0.017694249237832138,
+        "gru_macro_auroc": 0.8797480631903051,
+        "mamba_macro_auroc": 0.9208520690808347,
+        "mamba_minus_gru_macro_auroc": 0.04110400589052965,
+        "gru_macro_auprc": 0.6250471510422992,
+        "mamba_macro_auprc": 0.684115873789008,
+        "mamba_minus_gru_macro_auprc": 0.05906872274670871,
+        "macro_f1_winner": "mamba"
+      },
+      {
+        "source_dataset": "cpsc2018",
+        "target_dataset": "chapman_shaoxing",
+        "direction": "cpsc2018_to_chapman_shaoxing",
+        "fine_tuning_fraction_percent": 100,
+        "gru_macro_f1": 0.5477273201486816,
+        "mamba_macro_f1": 0.5376049393372254,
+        "mamba_minus_gru_macro_f1": -0.010122380811456222,
+        "gru_macro_auroc": 0.9330023921933236,
+        "mamba_macro_auroc": 0.9114294086911808,
+        "mamba_minus_gru_macro_auroc": -0.021572983502142762,
+        "gru_macro_auprc": 0.6053702859780368,
+        "mamba_macro_auprc": 0.5719668008150162,
+        "mamba_minus_gru_macro_auprc": -0.03340348516302061,
+        "macro_f1_winner": "gru"
+      },
+      {
+        "source_dataset": "chapman_shaoxing",
+        "target_dataset": "ptbxl",
+        "direction": "chapman_shaoxing_to_ptbxl",
+        "fine_tuning_fraction_percent": 100,
+        "gru_macro_f1": 0.559355586210309,
+        "mamba_macro_f1": 0.6278792578832573,
+        "mamba_minus_gru_macro_f1": 0.06852367167294826,
+        "gru_macro_auroc": 0.9152605024468689,
+        "mamba_macro_auroc": 0.9238379506777666,
+        "mamba_minus_gru_macro_auroc": 0.008577448230897788,
+        "gru_macro_auprc": 0.6680418994506502,
+        "mamba_macro_auprc": 0.6771234203667506,
+        "mamba_minus_gru_macro_auprc": 0.009081520916100372,
+        "macro_f1_winner": "mamba"
+      },
+      {
+        "source_dataset": "chapman_shaoxing",
+        "target_dataset": "cpsc2018",
+        "direction": "chapman_shaoxing_to_cpsc2018",
+        "fine_tuning_fraction_percent": 100,
+        "gru_macro_f1": 0.5906695444087794,
+        "mamba_macro_f1": 0.5582374114022864,
+        "mamba_minus_gru_macro_f1": -0.03243213300649295,
+        "gru_macro_auroc": 0.8985157222358816,
+        "mamba_macro_auroc": 0.8844816097387187,
+        "mamba_minus_gru_macro_auroc": -0.01403411249716291,
+        "gru_macro_auprc": 0.6433638159005644,
+        "mamba_macro_auprc": 0.6204461695314992,
+        "mamba_minus_gru_macro_auprc": -0.022917646369065126,
+        "macro_f1_winner": "gru"
+      }
+    ]
+  },
+  "fraction_changes_10_to_100": [
+    {
+      "source_dataset": "ptbxl",
+      "target_dataset": "cpsc2018",
+      "direction": "ptbxl_to_cpsc2018",
+      "model": "gru",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.4409877389121108,
+      "macro_f1_at_100": 0.584836744222486,
+      "macro_f1_change": 0.1438490053103752,
+      "macro_auroc_at_10": 0.8373221300914199,
+      "macro_auroc_at_100": 0.9017939146525471,
+      "macro_auroc_change": 0.06447178456112723,
+      "macro_auprc_at_10": 0.5189378922499439,
+      "macro_auprc_at_100": 0.6410424323785731,
+      "macro_auprc_change": 0.12210454012862915
+    },
+    {
+      "source_dataset": "ptbxl",
+      "target_dataset": "cpsc2018",
+      "direction": "ptbxl_to_cpsc2018",
+      "model": "mamba",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.40942800901601334,
+      "macro_f1_at_100": 0.5194871380409379,
+      "macro_f1_change": 0.1100591290249246,
+      "macro_auroc_at_10": 0.8210306588259266,
+      "macro_auroc_at_100": 0.879976930095388,
+      "macro_auroc_change": 0.05894627126946139,
+      "macro_auprc_at_10": 0.5125938803761173,
+      "macro_auprc_at_100": 0.5891289375355316,
+      "macro_auprc_change": 0.07653505715941433
+    },
+    {
+      "source_dataset": "ptbxl",
+      "target_dataset": "chapman_shaoxing",
+      "direction": "ptbxl_to_chapman_shaoxing",
+      "model": "gru",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.3872336649371901,
+      "macro_f1_at_100": 0.5225199037341184,
+      "macro_f1_change": 0.1352862387969283,
+      "macro_auroc_at_10": 0.8676645558607602,
+      "macro_auroc_at_100": 0.92758852202107,
+      "macro_auroc_change": 0.059923966160309816,
+      "macro_auprc_at_10": 0.4747474324148209,
+      "macro_auprc_at_100": 0.6001201753492019,
+      "macro_auprc_change": 0.125372742934381
+    },
+    {
+      "source_dataset": "ptbxl",
+      "target_dataset": "chapman_shaoxing",
+      "direction": "ptbxl_to_chapman_shaoxing",
+      "model": "mamba",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.3881304806255985,
+      "macro_f1_at_100": 0.5192951159617407,
+      "macro_f1_change": 0.1311646353361422,
+      "macro_auroc_at_10": 0.8618997139469329,
+      "macro_auroc_at_100": 0.912136855955373,
+      "macro_auroc_change": 0.050237142008440094,
+      "macro_auprc_at_10": 0.4575523609513366,
+      "macro_auprc_at_100": 0.5536659935911247,
+      "macro_auprc_change": 0.09611363263978806
+    },
+    {
+      "source_dataset": "cpsc2018",
+      "target_dataset": "ptbxl",
+      "direction": "cpsc2018_to_ptbxl",
+      "model": "gru",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.5364429718746785,
+      "macro_f1_at_100": 0.5788934854036931,
+      "macro_f1_change": 0.04245051352901463,
+      "macro_auroc_at_10": 0.8191372554250861,
+      "macro_auroc_at_100": 0.8797480631903051,
+      "macro_auroc_change": 0.06061080776521899,
+      "macro_auprc_at_10": 0.5691448595002464,
+      "macro_auprc_at_100": 0.6250471510422992,
+      "macro_auprc_change": 0.05590229154205284
+    },
+    {
+      "source_dataset": "cpsc2018",
+      "target_dataset": "ptbxl",
+      "direction": "cpsc2018_to_ptbxl",
+      "model": "mamba",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.5160114369288997,
+      "macro_f1_at_100": 0.5965877346415253,
+      "macro_f1_change": 0.08057629771262553,
+      "macro_auroc_at_10": 0.8152551072339277,
+      "macro_auroc_at_100": 0.9208520690808347,
+      "macro_auroc_change": 0.10559696184690703,
+      "macro_auprc_at_10": 0.560491999470003,
+      "macro_auprc_at_100": 0.684115873789008,
+      "macro_auprc_change": 0.1236238743190049
+    },
+    {
+      "source_dataset": "cpsc2018",
+      "target_dataset": "chapman_shaoxing",
+      "direction": "cpsc2018_to_chapman_shaoxing",
+      "model": "gru",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.4222607090043922,
+      "macro_f1_at_100": 0.5477273201486816,
+      "macro_f1_change": 0.12546661114428942,
+      "macro_auroc_at_10": 0.8703956078133782,
+      "macro_auroc_at_100": 0.9330023921933236,
+      "macro_auroc_change": 0.06260678437994538,
+      "macro_auprc_at_10": 0.48425757681446496,
+      "macro_auprc_at_100": 0.6053702859780368,
+      "macro_auprc_change": 0.12111270916357181
+    },
+    {
+      "source_dataset": "cpsc2018",
+      "target_dataset": "chapman_shaoxing",
+      "direction": "cpsc2018_to_chapman_shaoxing",
+      "model": "mamba",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.38771272699159476,
+      "macro_f1_at_100": 0.5376049393372254,
+      "macro_f1_change": 0.14989221234563066,
+      "macro_auroc_at_10": 0.8521948768513493,
+      "macro_auroc_at_100": 0.9114294086911808,
+      "macro_auroc_change": 0.05923453183983152,
+      "macro_auprc_at_10": 0.44148890732406537,
+      "macro_auprc_at_100": 0.5719668008150162,
+      "macro_auprc_change": 0.1304778934909508
+    },
+    {
+      "source_dataset": "chapman_shaoxing",
+      "target_dataset": "ptbxl",
+      "direction": "chapman_shaoxing_to_ptbxl",
+      "model": "gru",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.5305711912925984,
+      "macro_f1_at_100": 0.559355586210309,
+      "macro_f1_change": 0.028784394917710565,
+      "macro_auroc_at_10": 0.84224957271115,
+      "macro_auroc_at_100": 0.9152605024468689,
+      "macro_auroc_change": 0.07301092973571888,
+      "macro_auprc_at_10": 0.5790298873338259,
+      "macro_auprc_at_100": 0.6680418994506502,
+      "macro_auprc_change": 0.0890120121168243
+    },
+    {
+      "source_dataset": "chapman_shaoxing",
+      "target_dataset": "ptbxl",
+      "direction": "chapman_shaoxing_to_ptbxl",
+      "model": "mamba",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.5506256626056175,
+      "macro_f1_at_100": 0.6278792578832573,
+      "macro_f1_change": 0.07725359527763975,
+      "macro_auroc_at_10": 0.8866418763486662,
+      "macro_auroc_at_100": 0.9238379506777666,
+      "macro_auroc_change": 0.03719607432910044,
+      "macro_auprc_at_10": 0.6034492622620607,
+      "macro_auprc_at_100": 0.6771234203667506,
+      "macro_auprc_change": 0.0736741581046898
+    },
+    {
+      "source_dataset": "chapman_shaoxing",
+      "target_dataset": "cpsc2018",
+      "direction": "chapman_shaoxing_to_cpsc2018",
+      "model": "gru",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.516627700808651,
+      "macro_f1_at_100": 0.5906695444087794,
+      "macro_f1_change": 0.07404184360012844,
+      "macro_auroc_at_10": 0.8486961468917436,
+      "macro_auroc_at_100": 0.8985157222358816,
+      "macro_auroc_change": 0.049819575344138056,
+      "macro_auprc_at_10": 0.580350248318443,
+      "macro_auprc_at_100": 0.6433638159005644,
+      "macro_auprc_change": 0.0630135675821214
+    },
+    {
+      "source_dataset": "chapman_shaoxing",
+      "target_dataset": "cpsc2018",
+      "direction": "chapman_shaoxing_to_cpsc2018",
+      "model": "mamba",
+      "from_fraction_percent": 10,
+      "to_fraction_percent": 100,
+      "macro_f1_at_10": 0.4974383765430353,
+      "macro_f1_at_100": 0.5582374114022864,
+      "macro_f1_change": 0.060799034859251144,
+      "macro_auroc_at_10": 0.8251641921133164,
+      "macro_auroc_at_100": 0.8844816097387187,
+      "macro_auroc_change": 0.059317417625402324,
+      "macro_auprc_at_10": 0.541638356812074,
+      "macro_auprc_at_100": 0.6204461695314992,
+      "macro_auprc_change": 0.07880781271942527
+    }
+  ],
+  "ptbxl_to_cpsc2018_adaptation_curves": [
+    {
+      "model": "gru",
+      "source_dataset": "ptbxl",
+      "target_dataset": "cpsc2018",
+      "points": [
+        {
+          "fine_tuning_fraction_percent": 1,
+          "macro_f1": 0.37214429682982014,
+          "macro_auroc": 0.7833436822531858,
+          "macro_auprc": 0.46154243074837636
+        },
+        {
+          "fine_tuning_fraction_percent": 5,
+          "macro_f1": 0.4064315210098277,
+          "macro_auroc": 0.8138814948718117,
+          "macro_auprc": 0.48992615794227773
+        },
+        {
+          "fine_tuning_fraction_percent": 10,
+          "macro_f1": 0.4409877389121108,
+          "macro_auroc": 0.8373221300914199,
+          "macro_auprc": 0.5189378922499439
+        },
+        {
+          "fine_tuning_fraction_percent": 25,
+          "macro_f1": 0.491671296097268,
+          "macro_auroc": 0.8601285595349301,
+          "macro_auprc": 0.5640023073215833
+        },
+        {
+          "fine_tuning_fraction_percent": 100,
+          "macro_f1": 0.584836744222486,
+          "macro_auroc": 0.9017939146525471,
+          "macro_auprc": 0.6410424323785731
+        }
+      ],
+      "adjacent_changes": [
+        {
+          "from_fraction_percent": 1,
+          "to_fraction_percent": 5,
+          "macro_f1_change": 0.03428722418000757,
+          "macro_auroc_change": 0.03053781261862587,
+          "macro_auprc_change": 0.028383727193901365
+        },
+        {
+          "from_fraction_percent": 5,
+          "to_fraction_percent": 10,
+          "macro_f1_change": 0.03455621790228308,
+          "macro_auroc_change": 0.023440635219608152,
+          "macro_auprc_change": 0.02901173430766618
+        },
+        {
+          "from_fraction_percent": 10,
+          "to_fraction_percent": 25,
+          "macro_f1_change": 0.05068355718515721,
+          "macro_auroc_change": 0.02280642944351019,
+          "macro_auprc_change": 0.045064415071639385
+        },
+        {
+          "from_fraction_percent": 25,
+          "to_fraction_percent": 100,
+          "macro_f1_change": 0.09316544812521799,
+          "macro_auroc_change": 0.04166535511761704,
+          "macro_auprc_change": 0.07704012505698976
+        }
+      ],
+      "monotonic_non_decreasing": {
+        "macro_f1": true,
+        "macro_auroc": true,
+        "macro_auprc": true
+      },
+      "regressions": []
+    },
+    {
+      "model": "mamba",
+      "source_dataset": "ptbxl",
+      "target_dataset": "cpsc2018",
+      "points": [
+        {
+          "fine_tuning_fraction_percent": 1,
+          "macro_f1": 0.38686244011167586,
+          "macro_auroc": 0.7694042320546609,
+          "macro_auprc": 0.4363707389808235
+        },
+        {
+          "fine_tuning_fraction_percent": 5,
+          "macro_f1": 0.4193910629754216,
+          "macro_auroc": 0.7983691410019143,
+          "macro_auprc": 0.49078643534480215
+        },
+        {
+          "fine_tuning_fraction_percent": 10,
+          "macro_f1": 0.40942800901601334,
+          "macro_auroc": 0.8210306588259266,
+          "macro_auprc": 0.5125938803761173
+        },
+        {
+          "fine_tuning_fraction_percent": 25,
+          "macro_f1": 0.4859959002019348,
+          "macro_auroc": 0.8525108606239016,
+          "macro_auprc": 0.5532477049915221
+        },
+        {
+          "fine_tuning_fraction_percent": 100,
+          "macro_f1": 0.5194871380409379,
+          "macro_auroc": 0.879976930095388,
+          "macro_auprc": 0.5891289375355316
+        }
+      ],
+      "adjacent_changes": [
+        {
+          "from_fraction_percent": 1,
+          "to_fraction_percent": 5,
+          "macro_f1_change": 0.03252862286374575,
+          "macro_auroc_change": 0.028964908947253343,
+          "macro_auprc_change": 0.05441569636397864
+        },
+        {
+          "from_fraction_percent": 5,
+          "to_fraction_percent": 10,
+          "macro_f1_change": -0.009963053959408275,
+          "macro_auroc_change": 0.022661517824012378,
+          "macro_auprc_change": 0.021807445031315154
+        },
+        {
+          "from_fraction_percent": 10,
+          "to_fraction_percent": 25,
+          "macro_f1_change": 0.07656789118592144,
+          "macro_auroc_change": 0.03148020179797495,
+          "macro_auprc_change": 0.04065382461540479
+        },
+        {
+          "from_fraction_percent": 25,
+          "to_fraction_percent": 100,
+          "macro_f1_change": 0.03349123783900315,
+          "macro_auroc_change": 0.027466069471486443,
+          "macro_auprc_change": 0.035881232544009545
+        }
+      ],
+      "monotonic_non_decreasing": {
+        "macro_f1": false,
+        "macro_auroc": true,
+        "macro_auprc": true
+      },
+      "regressions": [
+        {
+          "metric": "macro_f1",
+          "from_fraction_percent": 5,
+          "to_fraction_percent": 10,
+          "macro_f1_change": -0.009963053959408275,
+          "macro_auroc_change": 0.022661517824012378,
+          "macro_auprc_change": 0.021807445031315154
+        }
+      ]
+    }
+  ]
+}

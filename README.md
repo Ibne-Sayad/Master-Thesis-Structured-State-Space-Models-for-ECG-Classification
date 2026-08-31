@@ -123,7 +123,7 @@ No target training or validation records are used to adapt a Phase 3 model.
 
 ### Phase 4 — Target-domain fine-tuning
 
-Phase 4 starts from a registered source-domain GRU or Mamba checkpoint and fine-tunes all model parameters on a deterministic subset of the target dataset's **training** partition. Supported target fractions are 1%, 5%, 10%, 25%, and 100%. For a fixed transfer and seed, the subsets are prefixes of one seeded permutation and are therefore exactly nested.
+Phase 4 starts from a registered source-domain GRU, Mamba, or ResNet1D checkpoint and fine-tunes all model parameters on a deterministic subset of the target dataset's **training** partition. Supported target fractions are 1%, 5%, 10%, 25%, and 100%. For a fixed transfer and seed, the subsets are prefixes of one seeded permutation and are therefore exactly nested.
 
 Validation and test sets are never subsampled. Each run trains on the selected target subset, evaluates every epoch on the complete target validation split, selects `best.pt` by maximum validation Macro AUROC, and evaluates that checkpoint once on the complete target test split. The output directory records the selected sample IDs, resolved configuration, histories, checkpoints, final metrics, and submission metadata.
 

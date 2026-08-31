@@ -1,0 +1,29 @@
+{
+  "status": "PASS_WITH_ANOMALIES",
+  "expected_experiment_count": 30,
+  "discovered_test_metrics_count": 30,
+  "unique_experiment_count": 30,
+  "required_artifact_counts_across_expected_experiments": {
+    "test_metrics.json": 30,
+    "best.pt": 30,
+    "last.pt": 30
+  },
+  "missing_expected_experiments": [],
+  "duplicate_experiments": [],
+  "unexpected_experiments": [],
+  "issue_counts": {
+    "missing_optional_submission_artifact": 2
+  },
+  "issues": [
+    {
+      "category": "missing_optional_submission_artifact",
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/submission_config.yaml",
+      "detail": "submission_config.yaml is absent; core result evidence is present"
+    },
+    {
+      "category": "missing_optional_submission_artifact",
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/submission_metadata.json",
+      "detail": "submission_metadata.json is absent; core result evidence is present"
+    }
+  ]
+}
