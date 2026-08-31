@@ -32,6 +32,13 @@ logs/**/*.out
 logs/**/*.err
 slurm-*.out
 **/.job.lock
+/thesis_results_compact_*.tar.gz
+/results/**/*.pt
+/results/**/*.pth
+/results/**/*.ckpt
+/results/**/*.npz
+/results/embeddings_smoke/
+/results/figures_smoke/
 
 # Editor and OS artifacts
 .agents/
