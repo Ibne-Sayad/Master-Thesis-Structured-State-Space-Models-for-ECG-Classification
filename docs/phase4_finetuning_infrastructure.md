@@ -3,7 +3,7 @@
 ## Scope
 
 This infrastructure runs one label-efficient cross-dataset fine-tuning experiment.
-It loads a source-domain GRU or Mamba checkpoint, selects a deterministic random
+It loads a source-domain GRU, Mamba, or ResNet1D checkpoint, selects a deterministic random
 subset of the target training split, fine-tunes all model parameters, validates on
 the full target validation split, and evaluates the validation-selected checkpoint
 on the full target test split.
@@ -34,7 +34,7 @@ No Phase 2 or Phase 3 source file is modified.
 ## Execution flow
 
 1. Load `configs/phase4_finetune.yaml` and its `base_config`.
-2. Require `mode: finetune` and restrict the model to `gru` or `mamba`.
+2. Require `mode: finetune` and restrict the model to `gru`, `mamba`, or `resnet1d`.
 3. Load the pretrained checkpoint on CPU.
 4. Recover the selected model architecture from the checkpoint's stored config.
    Current data and training settings still come from the configured base file.
@@ -94,9 +94,9 @@ runs/phase4/
           test_metrics.json
 ```
 
-For GRU, set `model: gru` and provide a GRU source checkpoint. Checkpoint model
-metadata is checked when present, so a GRU checkpoint cannot silently initialize
-a Mamba run or vice versa.
+Set `model` to `gru`, `mamba`, or `resnet1d` and provide the matching source
+checkpoint. Checkpoint model metadata is checked when present, so a checkpoint
+from one supported model family cannot silently initialize another.
 
 ## Assumptions and design decisions
 

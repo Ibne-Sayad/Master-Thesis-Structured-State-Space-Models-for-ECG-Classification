@@ -6,6 +6,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from typing import Any, Mapping
 
 import numpy as np
 import torch
@@ -22,11 +23,15 @@ from src.datasets.ecg_3_datasets import ECG3Datasets
 from src.models import (
     AutoformerClassifier,
     GRUClassifier,
+    GRUMambaClassifier,
     LSTMClassifier,
     MambaClassifier,
+    MambaGRUClassifier,
     MambaLSTMClassifier,
+    MambaResNet1DClassifier,
     PatchTSTClassifier,
     ResNet1DClassifier,
+    ResNet1DMambaClassifier,
     ResNet50Classifier,
     RNNClassifier,
 )
@@ -44,7 +49,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--config", default="configs/ecg_3_datasets.yaml")
     parser.add_argument(
         "--model",
-        choices=["autoformer", "gru", "lstm", "mamba", "mamba_lstm", "patchtst", "resnet1d", "resnet50", "rnn"],
+        choices=[
+            "autoformer",
+            "gru",
+            "gru_mamba",
+            "lstm",
+            "mamba",
+            "mamba_gru",
+            "mamba_lstm",
+            "mamba_resnet1d",
+            "patchtst",
+            "resnet1d",
+            "resnet1d_mamba",
+            "resnet50",
+            "rnn",
+        ],
         required=True,
     )
     parser.add_argument("--epochs", type=int, default=None)
@@ -54,6 +73,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-val-samples", type=int, default=None)
     parser.add_argument("--max-test-samples", type=int, default=None)
     parser.add_argument("--output-dir", default=None)
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume training from last.pt in the output directory.",
+    )
     parser.add_argument("--skip-test", action="store_true", help="Skip final test evaluation after training.")
     add_architecture_override_args(parser)
     return parser.parse_args()
@@ -80,6 +104,12 @@ def build_model(config: dict, model_name: str) -> nn.Module:
             num_classes=data_config["num_classes"],
             **model_config,
         )
+    if model_name == "gru_mamba":
+        return GRUMambaClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
     if model_name == "lstm":
         return LSTMClassifier(
             input_channels=data_config["channels"],
@@ -92,8 +122,20 @@ def build_model(config: dict, model_name: str) -> nn.Module:
             num_classes=data_config["num_classes"],
             **model_config,
         )
+    if model_name == "mamba_gru":
+        return MambaGRUClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
     if model_name == "mamba_lstm":
         return MambaLSTMClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
+    if model_name == "mamba_resnet1d":
+        return MambaResNet1DClassifier(
             input_channels=data_config["channels"],
             num_classes=data_config["num_classes"],
             **model_config,
@@ -107,6 +149,12 @@ def build_model(config: dict, model_name: str) -> nn.Module:
         )
     if model_name == "resnet1d":
         return ResNet1DClassifier(
+            input_channels=data_config["channels"],
+            num_classes=data_config["num_classes"],
+            **model_config,
+        )
+    if model_name == "resnet1d_mamba":
+        return ResNet1DMambaClassifier(
             input_channels=data_config["channels"],
             num_classes=data_config["num_classes"],
             **model_config,
@@ -200,6 +248,84 @@ def evaluate(model: nn.Module, loader: DataLoader, criterion: nn.Module, device:
     return metrics
 
 
+def _torch_load(path: Path, map_location: str | torch.device) -> Any:
+    try:
+        return torch.load(path, map_location=map_location, weights_only=False)
+    except TypeError:
+        return torch.load(path, map_location=map_location)
+
+
+def load_resume_state(
+    output_dir: Path,
+    requested_model: str,
+    model: nn.Module,
+    device: torch.device,
+) -> tuple[int, list[dict[str, Any]], float]:
+    """Restore the model and bookkeeping required to continue a Phase 2 run."""
+    last_path = output_dir / "last.pt"
+    if not last_path.is_file():
+        raise FileNotFoundError(
+            f"--resume was requested, but last.pt does not exist: {last_path}"
+        )
+    checkpoint = _torch_load(last_path, map_location=device)
+    if not isinstance(checkpoint, Mapping):
+        raise ValueError(f"Resume checkpoint is not a mapping: {last_path}")
+    checkpoint_model = checkpoint.get("model_name")
+    if checkpoint_model != requested_model:
+        raise ValueError(
+            f"Resume checkpoint model_name {checkpoint_model!r} does not match "
+            f"requested model {requested_model!r}"
+        )
+    completed_epoch = checkpoint.get("epoch")
+    if (
+        isinstance(completed_epoch, bool)
+        or not isinstance(completed_epoch, int)
+        or completed_epoch < 1
+    ):
+        raise ValueError(f"Resume checkpoint has invalid epoch: {completed_epoch!r}")
+    try:
+        model.load_state_dict(checkpoint["model"], strict=True)
+    except KeyError as error:
+        raise ValueError("Resume checkpoint is missing model state_dict") from error
+
+    history_path = output_dir / "history.json"
+    if not history_path.is_file():
+        raise FileNotFoundError(f"Resume history does not exist: {history_path}")
+    try:
+        history = json.loads(history_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"Could not load resume history {history_path}: {error}") from error
+    if not isinstance(history, list) or not history:
+        raise ValueError(f"Resume history must be a non-empty list: {history_path}")
+    history_epoch = history[-1].get("epoch") if isinstance(history[-1], Mapping) else None
+    if history_epoch != completed_epoch:
+        raise ValueError(
+            f"Resume history ends at epoch {history_epoch!r}, but last.pt is epoch "
+            f"{completed_epoch}"
+        )
+
+    best_path = output_dir / "best.pt"
+    if not best_path.is_file():
+        raise FileNotFoundError(f"Resume best checkpoint does not exist: {best_path}")
+    best_checkpoint = _torch_load(best_path, map_location=device)
+    if not isinstance(best_checkpoint, Mapping):
+        raise ValueError(f"Best checkpoint is not a mapping: {best_path}")
+    best_model = best_checkpoint.get("model_name")
+    if best_model != requested_model:
+        raise ValueError(
+            f"Best checkpoint model_name {best_model!r} does not match requested "
+            f"model {requested_model!r}"
+        )
+    val_metrics = best_checkpoint.get("val_metrics")
+    if not isinstance(val_metrics, Mapping) or "macro_auroc" not in val_metrics:
+        raise ValueError("best.pt is missing val_metrics['macro_auroc']")
+    try:
+        best_macro_auroc = float(val_metrics["macro_auroc"])
+    except (TypeError, ValueError) as error:
+        raise ValueError("best.pt contains an invalid validation Macro-AUROC") from error
+    return completed_epoch + 1, history, best_macro_auroc
+
+
 def main() -> None:
     args = parse_args()
     with Path(args.config).open("r", encoding="utf-8") as file:
@@ -220,9 +346,14 @@ def main() -> None:
     output_dir = Path(args.output_dir or f"runs/{experiment_name}")
     if args.dataset is not None and args.output_dir is None:
         output_dir = Path("runs") / "phase2" / args.dataset / experiment_name
+    if args.resume and not (output_dir / "last.pt").is_file():
+        raise FileNotFoundError(
+            f"--resume was requested, but last.pt does not exist: {output_dir / 'last.pt'}"
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
-    with (output_dir / "config_used.yaml").open("w", encoding="utf-8") as file:
-        yaml.safe_dump(config, file, sort_keys=False)
+    if not args.resume:
+        with (output_dir / "config_used.yaml").open("w", encoding="utf-8") as file:
+            yaml.safe_dump(config, file, sort_keys=False)
 
     train_loader = make_loader(config, "train", batch_size, True, args.max_train_samples, args.dataset)
     val_loader = make_loader(config, "val", batch_size, False, args.max_val_samples, args.dataset)
@@ -241,7 +372,16 @@ def main() -> None:
     best_macro_auroc = -float("inf")
     best_checkpoint_path = output_dir / "best.pt"
     history = []
-    for epoch in range(1, epochs + 1):
+    start_epoch = 1
+    if args.resume:
+        start_epoch, history, best_macro_auroc = load_resume_state(
+            output_dir, args.model, model, device
+        )
+        print(
+            f"resume=true completed_epoch={start_epoch - 1} "
+            f"start_epoch={start_epoch} best_macro_auroc={best_macro_auroc:.6f}"
+        )
+    for epoch in range(start_epoch, epochs + 1):
         train_loss = train_one_epoch(model, train_loader, criterion, optimizer, device)
         val_metrics = evaluate(model, val_loader, criterion, device, training_config["threshold"])
         epoch_record = {
@@ -304,7 +444,7 @@ def main() -> None:
                 file.write(",".join(str(row[header]) for header in headers) + "\n")
 
     if test_loader is not None and best_checkpoint_path.exists():
-        checkpoint = torch.load(best_checkpoint_path, map_location=device)
+        checkpoint = _torch_load(best_checkpoint_path, map_location=device)
         model.load_state_dict(checkpoint["model"])
         test_metrics = evaluate(model, test_loader, criterion, device, training_config["threshold"])
         test_record = {

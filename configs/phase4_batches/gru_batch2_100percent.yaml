@@ -1,0 +1,12 @@
+experiments:
+  - model: gru
+    source: cpsc2018
+    target: chapman_shaoxing
+    fraction: 100
+    seed: 42
+
+  - model: gru
+    source: chapman_shaoxing
+    target: cpsc2018
+    fraction: 100
+    seed: 42

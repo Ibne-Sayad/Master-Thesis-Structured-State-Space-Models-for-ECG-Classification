@@ -1,0 +1,6 @@
+experiments:
+  - model: resnet1d
+    source: ptbxl
+    target: cpsc2018
+    fraction: 10
+    seed: 42

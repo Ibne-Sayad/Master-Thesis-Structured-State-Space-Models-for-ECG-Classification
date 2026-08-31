@@ -1,0 +1,6 @@
+experiments:
+  - model: mamba
+    source: chapman_shaoxing
+    target: cpsc2018
+    fraction: 100
+    seed: 42

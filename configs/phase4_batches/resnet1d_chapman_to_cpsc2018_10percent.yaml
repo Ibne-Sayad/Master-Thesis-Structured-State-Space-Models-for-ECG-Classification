@@ -1,0 +1,6 @@
+experiments:
+  - model: resnet1d
+    source: chapman_shaoxing
+    target: cpsc2018
+    fraction: 10
+    seed: 42

@@ -33,7 +33,7 @@ registered checkpoint with `--checkpoint`.
 
 | Submission option | Slurm environment variable | Meaning |
 |---|---|---|
-| `--model` | `MODEL` | `mamba` or `gru` |
+| `--model` | `MODEL` | `gru`, `mamba`, or `resnet1d` |
 | `--source` | `SOURCE_DATASET` | Source/pretraining dataset |
 | `--target` | `TARGET_DATASET` | Target/fine-tuning dataset |
 | `--fraction` | `TARGET_FRACTION` | Target training percentage: 1, 5, 10, 25, or 100 |
@@ -137,7 +137,7 @@ bash scripts/submit_phase4.sh --model mamba --source ptbxl --target cpsc2018 --f
 bash scripts/submit_phase4.sh --model mamba --source ptbxl --target cpsc2018 --fraction 100 --seed 42
 ```
 
-For GRU, change only `--model gru`. For a new transfer direction, change
+For GRU or ResNet1D, change only `--model gru` or `--model resnet1d`. For a new transfer direction, change
 `--source` and `--target`. For repeated runs, change `--seed`.
 
 ## Automatically derived paths

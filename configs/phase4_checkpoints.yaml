@@ -7,3 +7,7 @@ checkpoints:
     ptbxl: results/architecture_search/ptbxl/gru_h128_l3/best.pt
     cpsc2018: results/architecture_search/cpsc2018/gru_h128_l3/best.pt
     chapman_shaoxing: results/architecture_search/chapman_shaoxing/gru_h128_l3/best.pt
+  resnet1d:
+    ptbxl: runs/phase2/ptbxl/resnet1d/best.pt
+    cpsc2018: runs/phase2/cpsc2018/resnet1d/best.pt
+    chapman_shaoxing: runs/phase2/chapman_shaoxing/resnet1d/best.pt

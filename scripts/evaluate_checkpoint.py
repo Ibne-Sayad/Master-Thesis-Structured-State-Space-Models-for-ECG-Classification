@@ -28,6 +28,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--split", default="test")
     parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument(
+        "--device",
+        default=None,
+        help="Optional device override, for example cpu or cuda.",
+    )
     parser.add_argument("--output", default=None)
     return parser.parse_args()
 
@@ -43,7 +48,7 @@ def main() -> None:
 
     training_config = run_config["training"]
     batch_size = args.batch_size or training_config["batch_size"]
-    device = device_from_config(training_config.get("device", "auto"))
+    device = device_from_config(args.device or training_config.get("device", "auto"))
     checkpoint = torch.load(checkpoint_path, map_location=device)
     run_config = checkpoint.get("config", run_config)
     base_model_name = checkpoint.get("model_name", args.model)
@@ -55,6 +60,8 @@ def main() -> None:
             dataset=args.dataset,
             labels=run_config["data"]["labels"],
             normalize=run_config["data"].get("normalize", "zscore"),
+            target_length=run_config["data"].get("signal_length", 1000),
+            expected_channels=run_config["data"].get("channels", 12),
         ),
         batch_size=batch_size,
         shuffle=False,

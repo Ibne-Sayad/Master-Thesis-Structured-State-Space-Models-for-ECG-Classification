@@ -19,7 +19,7 @@ fail() {
   exit 1
 }
 
-MODEL="${MODEL:?Set MODEL (for example, mamba or gru)}"
+MODEL="${MODEL:?Set MODEL (gru, mamba, or resnet1d)}"
 SOURCE_DATASET="${SOURCE_DATASET:-${SOURCE:-}}"
 TARGET_DATASET="${TARGET_DATASET:-${TARGET:-}}"
 TARGET_FRACTION="${TARGET_FRACTION:-${FRACTION:-}}"
@@ -30,6 +30,7 @@ CHECKPOINT="${CHECKPOINT:-}"
 TIME_LIMIT="${TIME_LIMIT:-${SLURM_TIMELIMIT:-12:00:00}}"
 PARTITION="${PARTITION:-${SLURM_JOB_PARTITION:-work}}"
 GPU_GRES="${GPU_GRES:-gpu:1}"
+RESUME="${RESUME:-false}"
 
 [[ -n "${SOURCE_DATASET}" ]] || fail "Set SOURCE_DATASET or SOURCE"
 [[ -n "${TARGET_DATASET}" ]] || fail "Set TARGET_DATASET or TARGET"
@@ -42,6 +43,8 @@ SAFE_TOKEN_REGEX='^[A-Za-z0-9][A-Za-z0-9_.-]*$'
 [[ "${TARGET_FRACTION}" =~ ^(1|5|10|25|100)$ ]] \
   || fail "TARGET_FRACTION must be one of 1, 5, 10, 25, or 100"
 [[ "${SEED}" =~ ^[0-9]+$ ]] || fail "SEED must be a non-negative integer"
+[[ "${RESUME}" == "true" || "${RESUME}" == "false" ]] \
+  || fail "RESUME must be true or false"
 
 REPO_ROOT="${SLURM_SUBMIT_DIR:?Submit this job from the repository root}"
 cd "${REPO_ROOT}"
@@ -127,6 +130,7 @@ echo "source_dataset=${SOURCE_DATASET}"
 echo "target_dataset=${TARGET_DATASET}"
 echo "target_fraction=${TARGET_FRACTION}"
 echo "seed=${SEED}"
+echo "resume=${RESUME}"
 echo "config_template=${CONFIG_TEMPLATE}"
 echo "runtime_config=${RUNTIME_CONFIG}"
 echo "checkpoint_registry=${CHECKPOINT_REGISTRY}"
@@ -191,6 +195,9 @@ COMMAND=(
   --mode
   finetune
 )
+if [[ "${RESUME}" == "true" ]]; then
+  COMMAND+=(--resume)
+fi
 printf '%q ' "${COMMAND[@]}"
 echo
 "${COMMAND[@]}"

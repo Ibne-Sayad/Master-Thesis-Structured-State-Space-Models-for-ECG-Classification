@@ -28,6 +28,10 @@ phase2:
     - cpsc2018
     - ptbxl
   models:
+    - gru_mamba
+    - mamba_gru
+    - resnet1d_mamba
+    - mamba_resnet1d
     - resnet1d
     - resnet50
     - lstm
@@ -50,6 +54,17 @@ models:
     num_layers: 2
     dropout: 0.2
     bidirectional: true
+  gru_mamba:
+    gru_hidden_size: 128
+    gru_layers: 1
+    bidirectional: true
+    d_model: 128
+    mamba_layers: 3
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    dt_rank: 16
+    dropout: 0.2
   lstm:
     hidden_size: 128
     num_layers: 2
@@ -63,6 +78,17 @@ models:
     expand: 2
     dt_rank: 16
     dropout: 0.2
+  mamba_gru:
+    d_model: 128
+    mamba_layers: 3
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    dt_rank: 16
+    gru_hidden_size: 128
+    gru_layers: 1
+    bidirectional: true
+    dropout: 0.2
   mamba_lstm:
     d_model: 128
     mamba_layers: 3
@@ -73,6 +99,16 @@ models:
     lstm_hidden_size: 128
     lstm_layers: 1
     bidirectional: true
+    dropout: 0.2
+  mamba_resnet1d:
+    d_model: 128
+    mamba_layers: 3
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    dt_rank: 16
+    base_channels: 64
+    blocks_per_stage: [2, 2, 2, 2]
     dropout: 0.2
   patchtst:
     patch_length: 50
@@ -85,6 +121,16 @@ models:
   resnet1d:
     base_channels: 64
     blocks_per_stage: [2, 2, 2, 2]
+    dropout: 0.2
+  resnet1d_mamba:
+    base_channels: 64
+    blocks_per_stage: [2, 2, 2, 2]
+    d_model: 128
+    mamba_layers: 3
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    dt_rank: 16
     dropout: 0.2
   resnet50:
     base_channels: 64

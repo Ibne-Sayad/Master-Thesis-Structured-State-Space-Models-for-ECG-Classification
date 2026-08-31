@@ -1,0 +1,36 @@
+experiments:
+  - model: resnet1d
+    source: ptbxl
+    target: cpsc2018
+    fraction: 10
+    seed: 42
+
+  - model: resnet1d
+    source: ptbxl
+    target: chapman_shaoxing
+    fraction: 10
+    seed: 42
+
+  - model: resnet1d
+    source: cpsc2018
+    target: ptbxl
+    fraction: 10
+    seed: 42
+
+  - model: resnet1d
+    source: cpsc2018
+    target: chapman_shaoxing
+    fraction: 10
+    seed: 42
+
+  - model: resnet1d
+    source: chapman_shaoxing
+    target: ptbxl
+    fraction: 10
+    seed: 42
+
+  - model: resnet1d
+    source: chapman_shaoxing
+    target: cpsc2018
+    fraction: 10
+    seed: 42

@@ -23,7 +23,7 @@ from src.training.train import build_model, device_from_config, evaluate, train_
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SUPPORTED_MODELS = {"gru", "mamba"}
+SUPPORTED_MODELS = {"gru", "mamba", "resnet1d"}
 LABEL_EFFICIENCY_FRACTIONS = (1, 5, 10, 25, 100)
 REQUIRED_PHASE4_KEYS = {
     "mode",
@@ -38,7 +38,10 @@ REQUIRED_PHASE4_KEYS = {
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Fine-tune a pretrained GRU or Mamba model on a target-domain subset."
+        description=(
+            "Fine-tune a pretrained GRU, Mamba, or ResNet1D model on a "
+            "target-domain subset."
+        )
     )
     parser.add_argument("--config", default="configs/phase4_finetune.yaml")
     parser.add_argument(
@@ -46,6 +49,11 @@ def parse_args() -> argparse.Namespace:
         choices=["finetune"],
         default=None,
         help="Optional explicit mode check; Phase 4 currently supports only finetune.",
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume this experiment from its existing last.pt checkpoint.",
     )
     return parser.parse_args()
 
@@ -421,14 +429,206 @@ def write_history(history: list[dict[str, Any]], output_dir: Path) -> None:
             writer.writerows(history)
 
 
+def load_resume_history(output_dir: Path, completed_epoch: int) -> list[dict[str, Any]]:
+    """Load and validate history without discarding any completed epochs."""
+    history_path = output_dir / "history.json"
+    if not history_path.exists():
+        raise FileNotFoundError(
+            f"Resume checkpoint reached epoch {completed_epoch}, but history is missing: "
+            f"{history_path}"
+        )
+    try:
+        with history_path.open("r", encoding="utf-8") as file:
+            history = json.load(file)
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"Could not read resume history {history_path}: {error}") from error
+    if not isinstance(history, list) or not all(
+        isinstance(record, dict) for record in history
+    ):
+        raise ValueError(f"Resume history must be a list of records: {history_path}")
+
+    expected_epochs = list(range(1, completed_epoch + 1))
+    actual_epochs = [record.get("epoch") for record in history]
+    if actual_epochs != expected_epochs:
+        raise ValueError(
+            "Resume history is inconsistent with last.pt: "
+            f"expected epochs {expected_epochs}, found {actual_epochs}"
+        )
+
+    for filename in ("history.csv", "train_history.csv"):
+        path = output_dir / filename
+        if not path.exists():
+            raise FileNotFoundError(f"Resume history file is missing: {path}")
+        try:
+            with path.open("r", encoding="utf-8", newline="") as file:
+                csv_epochs = [int(row["epoch"]) for row in csv.DictReader(file)]
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            raise ValueError(f"Could not validate resume history {path}: {error}") from error
+        if csv_epochs != expected_epochs:
+            raise ValueError(
+                f"Resume history {path} is inconsistent with last.pt: "
+                f"expected epochs {expected_epochs}, found {csv_epochs}"
+            )
+    return history
+
+
+def validate_resume_identity(
+    requested_config: Mapping[str, Any],
+    checkpoint_config: Mapping[str, Any],
+    output_dir: Path,
+) -> None:
+    """Reject a checkpoint belonging to a different Phase 4 experiment."""
+    requested = requested_config.get("phase4")
+    saved = checkpoint_config.get("phase4")
+    if not isinstance(requested, Mapping) or not isinstance(saved, Mapping):
+        raise ValueError("Resume checkpoint does not contain a valid Phase 4 config")
+
+    comparisons = {
+        "model": lambda value: str(value),
+        "source_dataset": lambda value: str(value),
+        "target_dataset": lambda value: str(value),
+        "target_fraction": normalize_fraction,
+        "random_seed": lambda value: int(value),
+        "pretrained_checkpoint": lambda value: resolve_project_path(value).resolve(),
+    }
+    for key, normalize in comparisons.items():
+        try:
+            requested_value = normalize(requested[key])
+            saved_value = normalize(saved[key])
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError(
+                f"Resume checkpoint has invalid experiment identity field {key!r}"
+            ) from error
+        if requested_value != saved_value:
+            raise ValueError(
+                f"Resume checkpoint {key} mismatch: requested {requested_value!r}, "
+                f"checkpoint has {saved_value!r}"
+            )
+
+    saved_output_dir = experiment_output_dir(checkpoint_config)
+    if saved_output_dir.resolve() != output_dir.resolve():
+        raise ValueError(
+            "Resume checkpoint output directory mismatch: "
+            f"expected {output_dir}, checkpoint config resolves to {saved_output_dir}"
+        )
+
+
+def validate_selected_subset(
+    path: Path,
+    expected_indices: list[int],
+    dataset: ECG3Datasets | None = None,
+) -> None:
+    """Ensure resume reuses the exact target-training subset already recorded."""
+    if not path.exists():
+        raise FileNotFoundError(f"Resume subset manifest is missing: {path}")
+    try:
+        with path.open("r", encoding="utf-8", newline="") as file:
+            rows = list(csv.DictReader(file))
+        actual_indices = [int(row["target_train_index"]) for row in rows]
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"Could not validate resume subset manifest {path}: {error}") from error
+    if actual_indices != expected_indices:
+        raise ValueError(
+            "Resume subset manifest does not match the configured deterministic subset; "
+            "refusing to train on different samples"
+        )
+    if dataset is not None:
+        for row, index in zip(rows, expected_indices, strict=True):
+            manifest_row = dataset.manifest.iloc[index]
+            for field in ("record_id", "patient_id", "dataset", "tar_member"):
+                if field in row and str(row[field]) != str(manifest_row[field]):
+                    raise ValueError(
+                        f"Resume subset manifest {field} mismatch at target index "
+                        f"{index}; refusing to train on different samples"
+                    )
+
+
+def _best_macro_auroc(
+    best_checkpoint: Any,
+    history: list[dict[str, Any]],
+    completed_epoch: int,
+) -> float:
+    if not isinstance(best_checkpoint, Mapping):
+        raise ValueError("best.pt is not a checkpoint mapping")
+    best_epoch = best_checkpoint.get("epoch")
+    if not isinstance(best_epoch, int) or isinstance(best_epoch, bool):
+        raise ValueError("best.pt does not contain a valid completed epoch")
+    if best_epoch < 1 or best_epoch > completed_epoch:
+        raise ValueError(
+            f"best.pt epoch {best_epoch!r} is inconsistent with completed epoch "
+            f"{completed_epoch}"
+        )
+    val_metrics = best_checkpoint.get("val_metrics")
+    if not isinstance(val_metrics, Mapping) or "macro_auroc" not in val_metrics:
+        raise ValueError("best.pt does not contain val_metrics.macro_auroc")
+    try:
+        best_score = float(val_metrics["macro_auroc"])
+        history_scores = [float(record["val_macro_auroc"]) for record in history]
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError("Phase 4 history contains an invalid validation Macro AUROC") from error
+    finite_scores = [score for score in history_scores if not np.isnan(score)]
+    expected_best = max(finite_scores) if finite_scores else float("nan")
+    if not (
+        (np.isnan(best_score) and np.isnan(expected_best))
+        or math.isclose(best_score, expected_best, rel_tol=1e-12, abs_tol=1e-12)
+    ):
+        raise ValueError(
+            f"best.pt Macro AUROC {best_score} does not match completed history best "
+            f"{expected_best}"
+        )
+    return best_score
+
+
+def restore_random_state(
+    checkpoint: Mapping[str, Any], loader_generator: torch.Generator
+) -> bool:
+    """Restore RNG state when available; tolerate legacy Phase 4 checkpoints."""
+    generator_state = checkpoint.get("loader_generator_state")
+    random_state = checkpoint.get("random_state")
+    if generator_state is None or not isinstance(random_state, Mapping):
+        return False
+    try:
+        loader_generator.set_state(generator_state)
+        random.setstate(random_state["python"])
+        np.random.set_state(random_state["numpy"])
+        torch.set_rng_state(random_state["torch"])
+        cuda_state = random_state.get("cuda")
+        if cuda_state is not None and torch.cuda.is_available():
+            torch.cuda.set_rng_state_all(cuda_state)
+    except (KeyError, TypeError, ValueError, RuntimeError) as error:
+        raise ValueError(f"Could not restore RNG state from last.pt: {error}") from error
+    return True
+
+
+def restore_optimizer_state(
+    checkpoint: Mapping[str, Any], optimizer: torch.optim.Optimizer
+) -> bool:
+    """Restore either current or legacy-named optimizer state when present."""
+    optimizer_state = checkpoint.get(
+        "optimizer", checkpoint.get("optimizer_state_dict")
+    )
+    if optimizer_state is None:
+        return False
+    try:
+        optimizer.load_state_dict(optimizer_state)
+    except (TypeError, ValueError, RuntimeError) as error:
+        raise ValueError(
+            f"Could not restore optimizer state from last.pt: {error}"
+        ) from error
+    return True
+
+
 def checkpoint_payload(
     model: nn.Module,
     config: Mapping[str, Any],
     epoch: int,
     val_metrics: Mapping[str, float],
+    optimizer: torch.optim.Optimizer | None = None,
+    history: list[dict[str, Any]] | None = None,
+    loader_generator: torch.Generator | None = None,
 ) -> dict[str, Any]:
     phase4 = config["phase4"]
-    return {
+    payload = {
         "model": model.state_dict(),
         "config": dict(config),
         "model_name": phase4["model"],
@@ -439,34 +639,128 @@ def checkpoint_payload(
         "phase4": deepcopy(phase4),
         "pretrained_checkpoint": str(phase4["pretrained_checkpoint"]),
     }
+    if optimizer is not None:
+        payload["optimizer"] = optimizer.state_dict()
+    if history is not None:
+        payload["history"] = deepcopy(history)
+    if loader_generator is not None:
+        payload["loader_generator_state"] = loader_generator.get_state()
+        payload["random_state"] = {
+            "python": random.getstate(),
+            "numpy": np.random.get_state(),
+            "torch": torch.get_rng_state(),
+            "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+        }
+    return payload
 
 
-def run_finetuning(config: dict[str, Any]) -> Path:
-    phase4 = config["phase4"]
-    seed = int(phase4["random_seed"])
+def run_finetuning(config: dict[str, Any], resume: bool = False) -> Path:
+    requested_phase4 = config["phase4"]
+    seed = int(requested_phase4["random_seed"])
     seed_everything(seed)
 
-    checkpoint_path = resolve_project_path(phase4["pretrained_checkpoint"])
-    if not checkpoint_path.exists():
-        raise FileNotFoundError(f"Missing pretrained checkpoint: {checkpoint_path}")
-    checkpoint = _torch_load(checkpoint_path, map_location="cpu")
-    config = config_with_checkpoint_architecture(config, checkpoint, phase4["model"])
-
     output_dir = experiment_output_dir(config)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    with (output_dir / "config_used.yaml").open("w", encoding="utf-8") as file:
-        yaml.safe_dump(config, file, sort_keys=False)
+    resume_checkpoint: Any = None
+    best_checkpoint: Any = None
+    completed_epochs = 0
+    history: list[dict[str, Any]] = []
+    best_macro_auroc = -float("inf")
+    best_path = output_dir / "best.pt"
+
+    if resume:
+        resume_path = output_dir / "last.pt"
+        print("resume=true")
+        print(f"resume_checkpoint={resume_path}")
+        if not resume_path.exists():
+            raise FileNotFoundError(
+                f"--resume was requested, but last.pt does not exist: {resume_path}"
+            )
+        try:
+            resume_checkpoint = _torch_load(resume_path, map_location="cpu")
+        except Exception as error:
+            raise ValueError(
+                f"Could not load resume checkpoint {resume_path}: {error}"
+            ) from error
+        if not isinstance(resume_checkpoint, Mapping):
+            raise ValueError(f"Resume checkpoint is not a mapping: {resume_path}")
+        completed_epochs = resume_checkpoint.get("epoch")
+        if (
+            not isinstance(completed_epochs, int)
+            or isinstance(completed_epochs, bool)
+            or completed_epochs < 1
+        ):
+            raise ValueError(
+                f"Resume checkpoint has invalid completed epoch: {completed_epochs!r}"
+            )
+        checkpoint_config = resume_checkpoint.get("config")
+        if not isinstance(checkpoint_config, Mapping):
+            raise ValueError("Resume checkpoint does not contain its experiment config")
+        validate_resume_identity(config, checkpoint_config, output_dir)
+        config = deepcopy(dict(checkpoint_config))
+        history = load_resume_history(output_dir, completed_epochs)
+        if not best_path.exists():
+            raise FileNotFoundError(f"Resume best checkpoint is missing: {best_path}")
+        try:
+            best_checkpoint = _torch_load(best_path, map_location="cpu")
+            checkpoint_state_dict(resume_checkpoint)
+            checkpoint_state_dict(best_checkpoint)
+            best_macro_auroc = _best_macro_auroc(
+                best_checkpoint, history, completed_epochs
+            )
+        except Exception as error:
+            raise ValueError(
+                f"Could not validate Phase 4 resume checkpoints in {output_dir}: {error}"
+            ) from error
+        total_epochs = int(config["training"]["epochs"])
+        starting_epoch = completed_epochs + 1
+        print(f"completed_epochs={completed_epochs}")
+        print(f"starting_epoch={starting_epoch}")
+        if completed_epochs >= total_epochs:
+            print(
+                f"resume_complete=true configured_epochs={total_epochs}; "
+                "no training required"
+            )
+            return output_dir
+    else:
+        print("resume=false")
+        checkpoint_path = resolve_project_path(requested_phase4["pretrained_checkpoint"])
+        if not checkpoint_path.exists():
+            raise FileNotFoundError(f"Missing pretrained checkpoint: {checkpoint_path}")
+        try:
+            resume_checkpoint = _torch_load(checkpoint_path, map_location="cpu")
+        except Exception as error:
+            raise ValueError(
+                f"Could not load pretrained checkpoint {checkpoint_path}: {error}"
+            ) from error
+        config = config_with_checkpoint_architecture(
+            config, resume_checkpoint, requested_phase4["model"]
+        )
+        output_dir = experiment_output_dir(config)
+        best_path = output_dir / "best.pt"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        with (output_dir / "config_used.yaml").open("w", encoding="utf-8") as file:
+            yaml.safe_dump(config, file, sort_keys=False)
+
+    phase4 = config["phase4"]
+    checkpoint_path = resolve_project_path(phase4["pretrained_checkpoint"])
 
     target_train = make_target_dataset(config, "train")
-    nested_subsets = save_nested_subset_manifests(target_train, config)
+    if resume:
+        nested_subsets = nested_target_indices(len(target_train), seed)
+    else:
+        nested_subsets = save_nested_subset_manifests(target_train, config)
     selected_indices = nested_subsets[int(normalize_fraction(phase4["target_fraction"]))]
-    save_subset_manifest(
-        target_train,
-        selected_indices,
-        output_dir / "selected_target_train_samples.csv",
-        phase4["target_fraction"],
-        seed,
-    )
+    subset_manifest_path = output_dir / "selected_target_train_samples.csv"
+    if resume:
+        validate_selected_subset(subset_manifest_path, selected_indices, target_train)
+    else:
+        save_subset_manifest(
+            target_train,
+            selected_indices,
+            subset_manifest_path,
+            phase4["target_fraction"],
+            seed,
+        )
 
     loader_generator = torch.Generator()
     loader_generator.manual_seed(seed)
@@ -482,7 +776,13 @@ def run_finetuning(config: dict[str, Any]) -> Path:
     training = config["training"]
     device = device_from_config(training.get("device", "auto"))
     model = build_model(config, phase4["model"]).to(device)
-    load_pretrained_weights(model, checkpoint)
+    try:
+        load_pretrained_weights(model, resume_checkpoint)
+    except (ValueError, RuntimeError) as error:
+        checkpoint_kind = "resume" if resume else "pretrained"
+        raise ValueError(
+            f"Could not restore model from {checkpoint_kind} checkpoint: {error}"
+        ) from error
     criterion = nn.BCEWithLogitsLoss()
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -490,10 +790,20 @@ def run_finetuning(config: dict[str, Any]) -> Path:
         weight_decay=float(training["weight_decay"]),
     )
 
-    best_macro_auroc = -float("inf")
-    best_path = output_dir / "best.pt"
-    history: list[dict[str, Any]] = []
-    for epoch in range(1, int(training["epochs"]) + 1):
+    if resume:
+        optimizer_restored = restore_optimizer_state(resume_checkpoint, optimizer)
+        random_state_restored = restore_random_state(
+            resume_checkpoint, loader_generator
+        )
+        print(f"optimizer_state_restored={str(optimizer_restored).lower()}")
+        if not optimizer_restored:
+            print(
+                "resume_warning=last.pt has no optimizer state; "
+                "using a newly initialized optimizer for backward compatibility"
+            )
+        print(f"random_state_restored={str(random_state_restored).lower()}")
+
+    for epoch in range(completed_epochs + 1, int(training["epochs"]) + 1):
         train_loss = train_one_epoch(model, train_loader, criterion, optimizer, device)
         val_metrics = evaluate(
             model, val_loader, criterion, device, float(training["threshold"])
@@ -514,10 +824,20 @@ def run_finetuning(config: dict[str, Any]) -> Path:
 
         score = val_metrics["macro_auroc"]
         should_save_best = not best_path.exists()
-        if not np.isnan(score) and score > best_macro_auroc:
+        if not np.isnan(score) and (
+            np.isnan(best_macro_auroc) or score > best_macro_auroc
+        ):
             best_macro_auroc = score
             should_save_best = True
-        payload = checkpoint_payload(model, config, epoch, val_metrics)
+        payload = checkpoint_payload(
+            model,
+            config,
+            epoch,
+            val_metrics,
+            optimizer=optimizer,
+            history=history,
+            loader_generator=loader_generator,
+        )
         if should_save_best:
             torch.save(payload, best_path)
         torch.save(payload, output_dir / "last.pt")
@@ -552,5 +872,5 @@ def main() -> None:
     args = parse_args()
     config = load_phase4_config(resolve_project_path(args.config))
     validate_phase4_config(config, cli_mode=args.mode)
-    output_dir = run_finetuning(config)
+    output_dir = run_finetuning(config, resume=args.resume)
     print(f"Phase 4 outputs written to {output_dir}")

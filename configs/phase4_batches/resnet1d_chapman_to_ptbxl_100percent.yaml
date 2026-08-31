@@ -1,0 +1,6 @@
+experiments:
+  - model: resnet1d
+    source: chapman_shaoxing
+    target: ptbxl
+    fraction: 100
+    seed: 42

@@ -1,0 +1,12 @@
+experiments:
+  - model: gru
+    source: ptbxl
+    target: chapman_shaoxing
+    fraction: 10
+    seed: 42
+
+  - model: mamba
+    source: ptbxl
+    target: chapman_shaoxing
+    fraction: 10
+    seed: 42
