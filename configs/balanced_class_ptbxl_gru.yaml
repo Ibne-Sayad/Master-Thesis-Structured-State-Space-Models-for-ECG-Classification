@@ -1,0 +1,50 @@
+experiment:
+  name: balanced_class_ptbxl_gru
+  dataset: ptbxl
+  model: gru
+  seed: 42
+  output_dir: runs/balanced_class/ptbxl/gru
+  baseline_result: runs/phase2/ptbxl/gru/test_metrics.json
+
+data:
+  manifest: data/processed/ecg_3_datasets/manifest.csv
+  signals_tar: data/signals.tar
+  labels:
+    - diagnostic_superclass__NORM
+    - diagnostic_superclass__MI
+    - diagnostic_superclass__STTC
+    - diagnostic_superclass__CD
+    - diagnostic_superclass__HYP
+    - diagnostic_superclass__OTHER
+  num_classes: 6
+  channels: 12
+  signal_length: 1000
+  normalize: zscore
+
+training:
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 0
+  threshold: 0.5
+  device: auto
+  checkpoint_metric: macro_auroc
+
+models:
+  gru:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    bidirectional: true
+
+balancing:
+  sampler: weighted_random
+  replacement: true
+  samples_per_epoch: train_size
+  class_rarity: inverse_positive_prevalence
+  sample_aggregation: mean_positive_rarity
+  zero_positive_weight: minimum_class_rarity
+  clip: median_multiple
+  clip_multiple: 3.0
+  normalize_mean: 1.0

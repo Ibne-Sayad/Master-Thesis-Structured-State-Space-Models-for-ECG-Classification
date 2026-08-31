@@ -1,0 +1,65 @@
+experiment:
+  name: tirex_zero_shot_classification
+  seed: 42
+  output_root: runs/tirex_zero_shot_classification
+
+data:
+  ecg_config: configs/ecg_3_datasets.yaml
+  datasets:
+    - ptbxl
+    - cpsc2018
+    - chapman_shaoxing
+  splits:
+    - train
+    - val
+    - test
+  labels:
+    - diagnostic_superclass__NORM
+    - diagnostic_superclass__MI
+    - diagnostic_superclass__STTC
+    - diagnostic_superclass__CD
+    - diagnostic_superclass__HYP
+    - diagnostic_superclass__OTHER
+  channels: 12
+  signal_length: 1000
+  normalize: zscore
+
+tirex:
+  model_identifier: NX-AI/TiRex
+  revision: null
+  local_model_path: null
+  cache_dir: null
+  backend: torch
+  compile: false
+  data_augmentation: false
+  expected_embedding_dim: null
+
+embedding:
+  batch_size: 32
+  chunk_size: 256
+  dtype: float32
+  num_workers: 0
+
+head:
+  num_classes: 6
+  architecture: linear
+  epochs: 20
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  threshold: 0.5
+  selection_metric: macro_auroc
+
+directions:
+  - source: ptbxl
+    target: cpsc2018
+  - source: ptbxl
+    target: chapman_shaoxing
+  - source: cpsc2018
+    target: ptbxl
+  - source: cpsc2018
+    target: chapman_shaoxing
+  - source: chapman_shaoxing
+    target: ptbxl
+  - source: chapman_shaoxing
+    target: cpsc2018

@@ -1,0 +1,3 @@
+# Install this only in the isolated TiRex environment.
+# The custom CUDA backend is optional; the portable torch backend is the default.
+tirex-ts==1.4.2
