@@ -1,0 +1,32 @@
+{
+  "chapman_shaoxing": {
+    "records": 45152,
+    "min_samples": 1000,
+    "max_samples": 1000,
+    "crop_records": 0,
+    "pad_records": 0,
+    "unchanged_records": 45152,
+    "over_60_seconds": 0,
+    "constant_lead_records": 1495
+  },
+  "cpsc2018": {
+    "records": 10330,
+    "min_samples": 600,
+    "max_samples": 14400,
+    "crop_records": 6489,
+    "pad_records": 10,
+    "unchanged_records": 3831,
+    "over_60_seconds": 37,
+    "constant_lead_records": 26
+  },
+  "ptbxl": {
+    "records": 21799,
+    "min_samples": 1000,
+    "max_samples": 1000,
+    "crop_records": 0,
+    "pad_records": 0,
+    "unchanged_records": 21799,
+    "over_60_seconds": 0,
+    "constant_lead_records": 1
+  }
+}

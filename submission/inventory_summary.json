@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-24T22:45:50.513261+00:00",
+  "base_commit_before_submission_changes": "8b91b70166f996635671054bb16243bb394d3f39",
+  "source_revision_note": "working tree captured by file SHA-256; base commit is not a historical run commit",
+  "counts_by_tier": {
+    "small": 1053,
+    "external_dataset": 1,
+    "large": 403,
+    "resume_only": 91
+  },
+  "bytes_by_tier": {
+    "external_dataset": 3791390720,
+    "large": 24619009747,
+    "resume_only": 1810758617,
+    "small": 137914638
+  },
+  "checkpoint_files_indexed": 182,
+  "excluded_from_package": [
+    ".git/",
+    ".venv/",
+    "caches",
+    "backups/",
+    "pilot/smoke runs",
+    "old compact archive",
+    ".job.lock files"
+  ],
+  "transfer_separately": {
+    "resume_only": "last.pt files remain in place; use inventory for optional exact-resume transfer",
+    "external_dataset": "data/signals.tar remains in place; obtain through authorized dataset channel"
+  },
+  "no_historical_metadata_invented": true,
+  "metadata_finalized_utc": "2026-10-24T22:52:08.386187+00:00",
+  "metadata_finalization_note": "Receiver-validation utility and byte-preserving Git attributes finalized; all scientific input hashes unchanged. Only the large archive metadata tail was refreshed, without another large data copy."
+}

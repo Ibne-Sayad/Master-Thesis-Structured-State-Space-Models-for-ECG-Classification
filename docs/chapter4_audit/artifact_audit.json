@@ -1,0 +1,1821 @@
+{
+  "configs": [
+    {
+      "path": "runs/Phase 4.1/balanced_class/ptbxl/gru/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/chapman_shaoxing/gru_mamba/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/chapman_shaoxing/mamba_gru/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/chapman_shaoxing/mamba_resnet1d/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/chapman_shaoxing/resnet1d_mamba/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/cpsc2018/gru_mamba/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/cpsc2018/mamba_gru/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/cpsc2018/mamba_resnet1d/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/cpsc2018/resnet1d_mamba/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/ptbxl/gru_mamba/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/ptbxl/mamba_gru/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/ptbxl/mamba_resnet1d/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/hybrids/ptbxl/resnet1d_mamba/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase2/ptbxl/mamba_d64_l2/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_1/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_25/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_5/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_1/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_100/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_25/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_5/seed_42/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/chapman_shaoxing/gru_h128_l3/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/chapman_shaoxing/mamba_d128_l6_s16/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/cpsc2018/gru_h128_l3/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/cpsc2018/mamba_d128_l6_s16/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/gru_h128_l2/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/gru_h128_l3/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/gru_h256_l2/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/gru_h256_l3/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/gru_h64_l1/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/mamba_d128_l4/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/mamba_d128_l4_s32/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/mamba_d128_l6/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/mamba_d256_l4/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    },
+    {
+      "path": "results/architecture_search/ptbxl/mamba_d64_l2/config_used.yaml",
+      "data": {
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "signals_tar": "data/signals.tar",
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "num_classes": 6,
+        "channels": 12,
+        "signal_length": 1000,
+        "normalize": "zscore"
+      }
+    }
+  ],
+  "submission_metadata": [
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_1/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_10/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_25/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_5/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_1/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_100/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_25/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_5/seed_42/submission_metadata.json",
+      "manifest_sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85"
+    }
+  ],
+  "phase4_metrics": [
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 10.0,
+      "selected_train_samples": 717,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 100.0,
+      "selected_train_samples": 7165,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 10.0,
+      "selected_train_samples": 1528,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 100.0,
+      "selected_train_samples": 15276,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 10.0,
+      "selected_train_samples": 3178,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 100.0,
+      "selected_train_samples": 31774,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 10.0,
+      "selected_train_samples": 1528,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 100.0,
+      "selected_train_samples": 15276,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 10.0,
+      "selected_train_samples": 3178,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 100.0,
+      "selected_train_samples": 31774,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 10.0,
+      "selected_train_samples": 717,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 100.0,
+      "selected_train_samples": 7165,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 10.0,
+      "selected_train_samples": 717,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 100.0,
+      "selected_train_samples": 7165,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 10.0,
+      "selected_train_samples": 717,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 100.0,
+      "selected_train_samples": 7165,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 10.0,
+      "selected_train_samples": 1528,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 100.0,
+      "selected_train_samples": 15276,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 10.0,
+      "selected_train_samples": 1528,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 100.0,
+      "selected_train_samples": 15276,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 10.0,
+      "selected_train_samples": 3178,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 100.0,
+      "selected_train_samples": 31774,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 10.0,
+      "selected_train_samples": 3178,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 100.0,
+      "selected_train_samples": 31774,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 10.0,
+      "selected_train_samples": 1528,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 100.0,
+      "selected_train_samples": 15276,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 10.0,
+      "selected_train_samples": 1528,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "ptbxl",
+      "target_fraction": 100.0,
+      "selected_train_samples": 15276,
+      "available_target_train_samples": 15276
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 10.0,
+      "selected_train_samples": 3178,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 100.0,
+      "selected_train_samples": 31774,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 10.0,
+      "selected_train_samples": 3178,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "chapman_shaoxing",
+      "target_fraction": 100.0,
+      "selected_train_samples": 31774,
+      "available_target_train_samples": 31774
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_1/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 1.0,
+      "selected_train_samples": 72,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 10.0,
+      "selected_train_samples": 717,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 100.0,
+      "selected_train_samples": 7165,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_25/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 25.0,
+      "selected_train_samples": 1792,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_5/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 5.0,
+      "selected_train_samples": 359,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_1/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 1.0,
+      "selected_train_samples": 72,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 10.0,
+      "selected_train_samples": 717,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_100/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 100.0,
+      "selected_train_samples": 7165,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_25/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 25.0,
+      "selected_train_samples": 1792,
+      "available_target_train_samples": 7165
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_5/seed_42/test_metrics.json",
+      "target_dataset": "cpsc2018",
+      "target_fraction": 5.0,
+      "selected_train_samples": 359,
+      "available_target_train_samples": 7165
+    }
+  ],
+  "errors": [],
+  "config_data_variants": [
+    {
+      "data": {
+        "channels": 12,
+        "labels": [
+          "diagnostic_superclass__NORM",
+          "diagnostic_superclass__MI",
+          "diagnostic_superclass__STTC",
+          "diagnostic_superclass__CD",
+          "diagnostic_superclass__HYP",
+          "diagnostic_superclass__OTHER"
+        ],
+        "manifest": "data/processed/ecg_3_datasets/manifest.csv",
+        "normalize": "zscore",
+        "num_classes": 6,
+        "signal_length": 1000,
+        "signals_tar": "data/signals.tar"
+      },
+      "count": 70
+    }
+  ],
+  "manifest_hash_counts": {
+    "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85": 41
+  }
+}

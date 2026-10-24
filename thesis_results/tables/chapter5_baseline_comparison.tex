@@ -1,0 +1,40 @@
+% Requires \usepackage{booktabs}. Verified: 19 test experiments, 57 metrics.
+\begin{table}[tbp]
+\centering
+\caption{Original Phase 2 in-domain test performance across the three ECG datasets. Later optimized GRU/Mamba configurations and hybrid architectures are excluded. Values are rounded to three decimals; bold indicates the highest full-precision value for each metric within each dataset. An em dash denotes an unavailable verified test result, rather than a score of zero. Comparisons are descriptive and do not establish statistical significance.}
+\label{tab:baseline_architecture_comparison}
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Dataset & Model & Macro-F1 & Macro-AUROC & Macro-AUPRC \\
+\midrule
+PTB-XL & RNN & 0.007 & 0.548 & 0.248 \\
+ & LSTM & 0.419 & 0.837 & 0.539 \\
+ & GRU & 0.545 & 0.886 & 0.644 \\
+ & ResNet1D & 0.559 & \textbf{0.917} & \textbf{0.673} \\
+ & PatchTST & 0.532 & 0.883 & 0.603 \\
+ & Mamba & \textbf{0.583} & 0.889 & 0.658 \\
+ & Autoformer & 0.000 & 0.582 & 0.245 \\
+\midrule
+CPSC2018 & RNN & 0.050 & 0.617 & 0.243 \\
+ & LSTM & 0.110 & 0.714 & 0.325 \\
+ & GRU & 0.536 & 0.881 & 0.610 \\
+ & ResNet1D & \textbf{0.552} & \textbf{0.884} & \textbf{0.631} \\
+ & PatchTST & 0.464 & 0.851 & 0.543 \\
+ & Mamba & 0.539 & 0.871 & 0.585 \\
+ & Autoformer & \textemdash & \textemdash & \textemdash \\
+\midrule
+Chapman--Shaoxing & RNN & 0.013 & 0.625 & 0.161 \\
+ & LSTM & 0.365 & 0.854 & 0.444 \\
+ & GRU & 0.517 & 0.922 & 0.584 \\
+ & ResNet1D & \textbf{0.557} & \textbf{0.929} & \textbf{0.615} \\
+ & PatchTST & 0.417 & 0.895 & 0.501 \\
+ & Mamba & 0.480 & 0.913 & 0.565 \\
+ & Autoformer & \textemdash & \textemdash & \textemdash \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

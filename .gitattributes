@@ -1,0 +1,3 @@
+﻿# Preserve submission checksum/inventory bytes across Windows and Linux checkouts.
+# This does not renormalize existing scientific files.
+submission/** -text

@@ -1,0 +1,47 @@
+[
+  {
+    "dataset": "chapman_shaoxing",
+    "case": "zero_label",
+    "manifest_line": 5,
+    "record_id": "chapman_shaoxing__id-JS00020__name-JS00020.txt",
+    "patient_id": "JS00020",
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "dataset": "cpsc2018",
+    "case": "zero_label",
+    "manifest_line": 45155,
+    "record_id": "cpsc2018__id-A0003__name-A0003.txt",
+    "patient_id": "A0003",
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "dataset": "ptbxl",
+    "case": "zero_label",
+    "manifest_line": 55648,
+    "record_id": "ptbxl__id-10736__name-10736_lr.txt",
+    "patient_id": "10736",
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

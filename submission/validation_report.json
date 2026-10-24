@@ -1,0 +1,239 @@
+{
+  "status": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "archives": [
+    {
+      "archive": "submission/archives/lightweight_evidence.tar.gz",
+      "entries_verified": 1061,
+      "sha256_verified": true
+    },
+    {
+      "archive": "submission/archives/large_evidence.tar",
+      "entries_verified": 411,
+      "sha256_verified": true
+    }
+  ],
+  "individual_archived_sha256_verified": true,
+  "originals_rehashed": true,
+  "original_files_preserved": true,
+  "original_count": 1548,
+  "saved_results": {
+    "raw_json_artifacts": 98,
+    "tables": [
+      {
+        "table": "master_results_long.csv",
+        "rows": 392,
+        "maximum_metric_error": 4.996003610813204e-16
+      },
+      {
+        "table": "in_domain_results.csv",
+        "rows": 31,
+        "maximum_metric_error": 4.996003610813204e-16
+      },
+      {
+        "table": "zero_shot_results.csv",
+        "rows": 18,
+        "maximum_metric_error": 4.996003610813204e-16
+      },
+      {
+        "table": "fine_tuning_results.csv",
+        "rows": 42,
+        "maximum_metric_error": 4.996003610813204e-16
+      },
+      {
+        "table": "adaptation_results.csv",
+        "rows": 54,
+        "maximum_metric_error": 4.996003610813204e-16
+      },
+      {
+        "table": "adaptation_deltas.csv",
+        "rows": 18,
+        "maximum_metric_error": 4.996003610813204e-16
+      },
+      {
+        "table": "hybrid_results.csv",
+        "rows": 12,
+        "maximum_metric_error": 4.440892098500626e-16
+      },
+      {
+        "table": "tirex_zero_shot_results.csv",
+        "rows": 6,
+        "maximum_metric_error": 4.996003610813204e-16
+      },
+      {
+        "table": "balanced_class_comparison.csv",
+        "rows": 2,
+        "maximum_metric_error": 4.440892098500626e-16
+      }
+    ],
+    "artifact_paths": [
+      "results/phase3_cross_dataset/gru/gru_chapman_shaoxing_to_cpsc2018.json",
+      "results/phase3_cross_dataset/gru/gru_chapman_shaoxing_to_ptbxl.json",
+      "results/phase3_cross_dataset/gru/gru_cpsc2018_to_chapman_shaoxing.json",
+      "results/phase3_cross_dataset/gru/gru_cpsc2018_to_ptbxl.json",
+      "results/phase3_cross_dataset/gru/gru_ptbxl_to_chapman_shaoxing.json",
+      "results/phase3_cross_dataset/gru/gru_ptbxl_to_cpsc2018.json",
+      "results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_cpsc2018.json",
+      "results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_ptbxl.json",
+      "results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_chapman_shaoxing.json",
+      "results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_ptbxl.json",
+      "results/phase3_cross_dataset/mamba/mamba_ptbxl_to_chapman_shaoxing.json",
+      "results/phase3_cross_dataset/mamba/mamba_ptbxl_to_cpsc2018.json",
+      "runs/Phase 4.1/balanced_class/ptbxl/gru/test_metrics.json",
+      "runs/Phase 4.1/hybrids/chapman_shaoxing/gru_mamba/test_metrics.json",
+      "runs/Phase 4.1/hybrids/chapman_shaoxing/mamba_gru/test_metrics.json",
+      "runs/Phase 4.1/hybrids/chapman_shaoxing/mamba_resnet1d/test_metrics.json",
+      "runs/Phase 4.1/hybrids/chapman_shaoxing/resnet1d_mamba/test_metrics.json",
+      "runs/Phase 4.1/hybrids/cpsc2018/gru_mamba/test_metrics.json",
+      "runs/Phase 4.1/hybrids/cpsc2018/mamba_gru/test_metrics.json",
+      "runs/Phase 4.1/hybrids/cpsc2018/mamba_resnet1d/test_metrics.json",
+      "runs/Phase 4.1/hybrids/cpsc2018/resnet1d_mamba/test_metrics.json",
+      "runs/Phase 4.1/hybrids/ptbxl/gru_mamba/test_metrics.json",
+      "runs/Phase 4.1/hybrids/ptbxl/mamba_gru/test_metrics.json",
+      "runs/Phase 4.1/hybrids/ptbxl/mamba_resnet1d/test_metrics.json",
+      "runs/Phase 4.1/hybrids/ptbxl/resnet1d_mamba/test_metrics.json",
+      "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_chapman_shaoxing_to_cpsc2018.json",
+      "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_chapman_shaoxing_to_ptbxl.json",
+      "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_cpsc2018_to_chapman_shaoxing.json",
+      "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_cpsc2018_to_ptbxl.json",
+      "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_ptbxl_to_chapman_shaoxing.json",
+      "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_ptbxl_to_cpsc2018.json",
+      "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_10/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_100/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_10/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_100/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_10/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_100/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_10/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_100/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_10/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_100/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_10/seed_42/test_metrics.json",
+      "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_100/seed_42/test_metrics.json",
+      "runs/Phase 4.1/tirex/evaluations/chapman_shaoxing_to_cpsc2018/test_metrics.json",
+      "runs/Phase 4.1/tirex/evaluations/chapman_shaoxing_to_ptbxl/test_metrics.json",
+      "runs/Phase 4.1/tirex/evaluations/cpsc2018_to_chapman_shaoxing/test_metrics.json",
+      "runs/Phase 4.1/tirex/evaluations/cpsc2018_to_ptbxl/test_metrics.json",
+      "runs/Phase 4.1/tirex/evaluations/ptbxl_to_chapman_shaoxing/test_metrics.json",
+      "runs/Phase 4.1/tirex/evaluations/ptbxl_to_cpsc2018/test_metrics.json",
+      "runs/phase2/chapman_shaoxing/gru/test_metrics.json",
+      "runs/phase2/chapman_shaoxing/lstm/test_metrics.json",
+      "runs/phase2/chapman_shaoxing/mamba/test_metrics.json",
+      "runs/phase2/chapman_shaoxing/patchtst/test_metrics.json",
+      "runs/phase2/chapman_shaoxing/resnet1d/test_metrics.json",
+      "runs/phase2/chapman_shaoxing/rnn/test_metrics.json",
+      "runs/phase2/cpsc2018/gru/test_metrics.json",
+      "runs/phase2/cpsc2018/lstm/test_metrics.json",
+      "runs/phase2/cpsc2018/mamba/test_metrics.json",
+      "runs/phase2/cpsc2018/patchtst/test_metrics.json",
+      "runs/phase2/cpsc2018/resnet1d/test_metrics.json",
+      "runs/phase2/cpsc2018/rnn/test_metrics.json",
+      "runs/phase2/ptbxl/autoformer/test_metrics.json",
+      "runs/phase2/ptbxl/gru/test_metrics.json",
+      "runs/phase2/ptbxl/lstm/test_metrics.json",
+      "runs/phase2/ptbxl/mamba/test_metrics.json",
+      "runs/phase2/ptbxl/patchtst/test_metrics.json",
+      "runs/phase2/ptbxl/resnet1d/test_metrics.json",
+      "runs/phase2/ptbxl/rnn/test_metrics.json",
+      "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/cpsc2018_to_ptbxl/gru/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/cpsc2018_to_ptbxl/gru/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/gru/frac_1/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/gru/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/gru/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/gru/frac_25/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/gru/frac_5/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_1/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_100/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_25/seed_42/test_metrics.json",
+      "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_5/seed_42/test_metrics.json"
+    ]
+  },
+  "numeric_validation_scope": {
+    "performed_on_local_jsons": true,
+    "missing_local_json_count": 0
+  },
+  "source": {
+    "python_files_parsed": 72,
+    "safe_core_imports": [
+      "src.models",
+      "src.training.train",
+      "src.training.phase4",
+      "src.training.tirex_zero_shot",
+      "scripts.build_thesis_results",
+      "scripts.prepare_submission",
+      "scripts.restore_submission"
+    ],
+    "focused_packaging_tests": {
+      "returncode": 0,
+      "passed": 5
+    },
+    "readme_file_references_checked": [
+      "configs/balanced_class_ptbxl_gru.yaml",
+      "configs/phase4_checkpoints.yaml",
+      "configs/phase4_finetune.yaml",
+      "scripts/analyze_phase3_cross_dataset.py",
+      "scripts/analyze_phase4_complete.py",
+      "scripts/analyze_phase4_results.py",
+      "scripts/build_thesis_results.py",
+      "scripts/extract_tirex_embeddings.py",
+      "scripts/phase4_hpc.py",
+      "scripts/plot_chapter5_average_macrof1_transfer_summary.py",
+      "scripts/plot_chapter5_data_efficiency.py",
+      "scripts/plot_chapter5_finetuning_comparison.py",
+      "scripts/plot_chapter5_hybrid_comparison.py",
+      "scripts/plot_chapter5_mamba_vs_resnet_three_regimes_cpsc.py",
+      "scripts/plot_chapter5_three_panel_comparison.py",
+      "scripts/plot_thesis_results.py",
+      "scripts/plot_verified_architecture_validation.py",
+      "scripts/prepare_ecg_3_datasets.py",
+      "scripts/prepare_submission.py",
+      "scripts/run_balanced_class_experiment.py",
+      "scripts/run_phase2.py",
+      "scripts/run_phase3_extension_eval.py",
+      "scripts/run_phase3_gru_eval.py",
+      "scripts/run_phase3_mamba_eval.py",
+      "scripts/run_phase4_finetune.py",
+      "scripts/slurm/phase4_finetune.slurm",
+      "scripts/submit_phase4.sh",
+      "src/models/mamba.py",
+      "src/training/metrics.py",
+      "src/training/train.py"
+    ],
+    "missing_readme_files": [],
+    "not_run": [
+      "training",
+      "inference",
+      "HPC jobs",
+      "output-writing analysis entry points"
+    ]
+  },
+  "remaining_limitations": [
+    "unknown Phase 2/hybrid seeds",
+    "baseline epoch/configuration differences",
+    "one missing Mamba submission provenance pair",
+    "unavailable upstream harmonization/split/resampling protocol",
+    "person-level split independence unverified",
+    "unequal comparison training budgets",
+    "unpinned historical TiRex backbone revision",
+    "historical environment and code commits not fully recorded",
+    "no GPU retraining, full inference, or historical numerical reproduction performed"
+  ]
+}

@@ -1,0 +1,37 @@
+% Requires \usepackage{booktabs}. Original GRU h128/l2; no optimized h128/l3 results.
+% Metrics: runs/phase2/ptbxl/gru/test_metrics.json
+% Metrics: runs/Phase 4.1/balanced_class/ptbxl/gru/test_metrics.json
+% Architecture verified in both corresponding best.pt config.models.gru fields.
+% Standard batch size: thesis_results_compact_20260821.tar.gz::logs/phase2_phase2_ecg_1709237.out
+\begin{table}[tbp]
+\centering
+\caption{Descriptive PTB-XL comparison of standard training and class-weighted sampling for the original bidirectional GRU (hidden size 128, two layers, dropout 0.2). Entries report saved test metrics. Training budgets and seed provenance differ, so differences cannot be attributed solely to sampling and do not establish statistical significance.}
+\label{tab:class_balancing_comparison}
+\begingroup
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric / setting & Standard & Weighted sampling \\
+\midrule
+Macro-F1 & 0.545 & 0.571 \\
+Macro-AUROC & 0.886 & 0.898 \\
+Macro-AUPRC & 0.644 & 0.636 \\
+Micro-F1 & 0.750 & 0.736 \\
+\midrule
+Completed training epochs & 10 & 20 \\
+Batch size & 64\textsuperscript{a} & 32 \\
+Random seed & Not recorded & 42 \\
+Selected checkpoint epoch & 10 & 10 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} The weighted sampler draws 15,276 training records per epoch with replacement. Record weights are the mean inverse positive-label prevalence, with minimum class rarity for zero-positive records; raw weights are capped at three times their median and normalized to mean one. The sampler uses seed $42+\mathrm{epoch}$. Validation and test sets retain natural sampling.
+\par\smallskip
+\textsuperscript{a}The archived standard-run command specifies batch size 64; its checkpoint configuration retains the unmodified default of 32. Completed epochs come from saved histories, not configuration defaults. Both saved checkpoints use GRU h128/l2, not the optimized h128/l3 architecture. Per-class test F1 and AUPRC are unavailable in the saved artifacts; no values were inferred or recomputed.
+\end{minipage}
+\endgroup
+\end{table}

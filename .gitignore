@@ -51,3 +51,9 @@ Thumbs.db
 *.temp
 *.tmp
 *~
+
+# Submission archives and original illustration data stay outside Git.
+/submission/archives/
+/submission/*.partial
+/thesis_results/figures/ecg_waveform/source/
+.venv-tirex/

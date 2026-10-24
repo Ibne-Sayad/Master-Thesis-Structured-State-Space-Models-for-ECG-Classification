@@ -1,0 +1,20 @@
+{
+  "archives": [
+    {
+      "path": "submission/archives/lightweight_evidence.tar.gz",
+      "tier": "small",
+      "bytes": 49587414,
+      "sha256": "1add783734e1857e8d95f6f1c98038f6ed0caa7274c69033219fd26ce7fef8d1",
+      "original_files": 1053,
+      "metadata_files": 8
+    },
+    {
+      "path": "submission/archives/large_evidence.tar",
+      "tier": "large",
+      "bytes": 24619857920,
+      "sha256": "1cddb746f6e6a69caf71559e56e9b57668b3df2ce93aa8dff162d24caddb22a4",
+      "original_files": 403,
+      "metadata_files": 8
+    }
+  ]
+}

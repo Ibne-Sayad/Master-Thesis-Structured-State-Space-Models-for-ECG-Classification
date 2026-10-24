@@ -1,0 +1,3 @@
+﻿# Optional dependencies for the original ECG figure generator.
+-r requirements.txt
+wfdb==4.3.1

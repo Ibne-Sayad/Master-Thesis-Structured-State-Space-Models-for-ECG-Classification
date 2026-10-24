@@ -1,0 +1,831 @@
+{
+  "status": "verified",
+  "issues": [],
+  "metric": "test_macro_f1",
+  "purpose": "Supervisor meeting discussion; no automatic thesis inclusion",
+  "colors": {
+    "rnn": "#777777",
+    "lstm": "#CC79A7",
+    "gru": "#0072B2",
+    "resnet1d": "#009E73",
+    "patchtst": "#E69F00",
+    "mamba": "#D55E00"
+  },
+  "averages": {
+    "gru": [
+      0.33350376583016017,
+      0.47235399613827017,
+      0.5640004306880113
+    ],
+    "mamba": [
+      0.34071606444888525,
+      0.4582244487851265,
+      0.5598485995444955
+    ],
+    "resnet1d": [
+      0.33655934023679523,
+      0.47154006863096043,
+      0.571858983909269
+    ]
+  },
+  "figures": [
+    {
+      "figure": "01_indomain_all_models",
+      "labeled_bars": 18,
+      "numeric_label_overlaps": 0,
+      "png_dpi": 400,
+      "y_limits": [
+        0,
+        0.7
+      ]
+    },
+    {
+      "figure": "02_zero_shot_transfer",
+      "labeled_bars": 18,
+      "numeric_label_overlaps": 0,
+      "png_dpi": 400,
+      "y_limits": [
+        0,
+        0.7
+      ]
+    },
+    {
+      "figure": "03_finetuning_10_percent",
+      "labeled_bars": 18,
+      "numeric_label_overlaps": 0,
+      "png_dpi": 400,
+      "y_limits": [
+        0,
+        0.7
+      ]
+    },
+    {
+      "figure": "04_finetuning_100_percent",
+      "labeled_bars": 18,
+      "numeric_label_overlaps": 0,
+      "png_dpi": 400,
+      "y_limits": [
+        0,
+        0.7
+      ]
+    },
+    {
+      "figure": "05_average_transfer_summary",
+      "labeled_bars": 9,
+      "numeric_label_overlaps": 0,
+      "png_dpi": 400,
+      "y_limits": [
+        0,
+        0.7
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "rnn",
+      "source": "ptbxl",
+      "target": "ptbxl",
+      "fraction": null,
+      "value": 0.006571741511500548,
+      "json": "runs/phase2/ptbxl/rnn/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "lstm",
+      "source": "ptbxl",
+      "target": "ptbxl",
+      "fraction": null,
+      "value": 0.4194553077452609,
+      "json": "runs/phase2/ptbxl/lstm/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "gru",
+      "source": "ptbxl",
+      "target": "ptbxl",
+      "fraction": null,
+      "value": 0.5448748019334779,
+      "json": "runs/phase2/ptbxl/gru/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "resnet1d",
+      "source": "ptbxl",
+      "target": "ptbxl",
+      "fraction": null,
+      "value": 0.5587598956666834,
+      "json": "runs/phase2/ptbxl/resnet1d/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "patchtst",
+      "source": "ptbxl",
+      "target": "ptbxl",
+      "fraction": null,
+      "value": 0.5316363458761538,
+      "json": "runs/phase2/ptbxl/patchtst/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "mamba",
+      "source": "ptbxl",
+      "target": "ptbxl",
+      "fraction": null,
+      "value": 0.5825927379032616,
+      "json": "runs/phase2/ptbxl/mamba/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "rnn",
+      "source": "cpsc2018",
+      "target": "cpsc2018",
+      "fraction": null,
+      "value": 0.049731533565378884,
+      "json": "runs/phase2/cpsc2018/rnn/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "lstm",
+      "source": "cpsc2018",
+      "target": "cpsc2018",
+      "fraction": null,
+      "value": 0.1098335817795264,
+      "json": "runs/phase2/cpsc2018/lstm/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "gru",
+      "source": "cpsc2018",
+      "target": "cpsc2018",
+      "fraction": null,
+      "value": 0.5359302247553461,
+      "json": "runs/phase2/cpsc2018/gru/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "resnet1d",
+      "source": "cpsc2018",
+      "target": "cpsc2018",
+      "fraction": null,
+      "value": 0.5516407314774775,
+      "json": "runs/phase2/cpsc2018/resnet1d/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "patchtst",
+      "source": "cpsc2018",
+      "target": "cpsc2018",
+      "fraction": null,
+      "value": 0.46388798955134464,
+      "json": "runs/phase2/cpsc2018/patchtst/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "mamba",
+      "source": "cpsc2018",
+      "target": "cpsc2018",
+      "fraction": null,
+      "value": 0.5385455760295517,
+      "json": "runs/phase2/cpsc2018/mamba/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "rnn",
+      "source": "chapman_shaoxing",
+      "target": "chapman_shaoxing",
+      "fraction": null,
+      "value": 0.012979819255960442,
+      "json": "runs/phase2/chapman_shaoxing/rnn/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "lstm",
+      "source": "chapman_shaoxing",
+      "target": "chapman_shaoxing",
+      "fraction": null,
+      "value": 0.3647652442469788,
+      "json": "runs/phase2/chapman_shaoxing/lstm/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "gru",
+      "source": "chapman_shaoxing",
+      "target": "chapman_shaoxing",
+      "fraction": null,
+      "value": 0.5169964802152823,
+      "json": "runs/phase2/chapman_shaoxing/gru/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "resnet1d",
+      "source": "chapman_shaoxing",
+      "target": "chapman_shaoxing",
+      "fraction": null,
+      "value": 0.5572944598754358,
+      "json": "runs/phase2/chapman_shaoxing/resnet1d/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "patchtst",
+      "source": "chapman_shaoxing",
+      "target": "chapman_shaoxing",
+      "fraction": null,
+      "value": 0.4171616382931433,
+      "json": "runs/phase2/chapman_shaoxing/patchtst/test_metrics.json"
+    },
+    {
+      "plot": 1,
+      "phase": "Phase 2 original default baseline",
+      "model": "mamba",
+      "source": "chapman_shaoxing",
+      "target": "chapman_shaoxing",
+      "fraction": null,
+      "value": 0.4799982193854075,
+      "json": "runs/phase2/chapman_shaoxing/mamba/test_metrics.json"
+    },
+    {
+      "plot": 2,
+      "model": "gru",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 0,
+      "value": 0.3937043048856337,
+      "json": "results/phase3_cross_dataset/gru/gru_ptbxl_to_cpsc2018.json"
+    },
+    {
+      "plot": 2,
+      "model": "mamba",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 0,
+      "value": 0.3953211196726447,
+      "json": "results/phase3_cross_dataset/mamba/mamba_ptbxl_to_cpsc2018.json"
+    },
+    {
+      "plot": 2,
+      "model": "resnet1d",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 0,
+      "value": 0.39469550946693704,
+      "json": "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_ptbxl_to_cpsc2018.json"
+    },
+    {
+      "plot": 2,
+      "model": "gru",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 0,
+      "value": 0.308386863758814,
+      "json": "results/phase3_cross_dataset/gru/gru_ptbxl_to_chapman_shaoxing.json"
+    },
+    {
+      "plot": 2,
+      "model": "mamba",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 0,
+      "value": 0.31482056420442667,
+      "json": "results/phase3_cross_dataset/mamba/mamba_ptbxl_to_chapman_shaoxing.json"
+    },
+    {
+      "plot": 2,
+      "model": "resnet1d",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 0,
+      "value": 0.3029968510774678,
+      "json": "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_ptbxl_to_chapman_shaoxing.json"
+    },
+    {
+      "plot": 2,
+      "model": "gru",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 0,
+      "value": 0.35865908668916036,
+      "json": "results/phase3_cross_dataset/gru/gru_cpsc2018_to_ptbxl.json"
+    },
+    {
+      "plot": 2,
+      "model": "mamba",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 0,
+      "value": 0.36103622759869736,
+      "json": "results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_ptbxl.json"
+    },
+    {
+      "plot": 2,
+      "model": "resnet1d",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 0,
+      "value": 0.32400202415021767,
+      "json": "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_cpsc2018_to_ptbxl.json"
+    },
+    {
+      "plot": 2,
+      "model": "gru",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 0,
+      "value": 0.2666847430930701,
+      "json": "results/phase3_cross_dataset/gru/gru_cpsc2018_to_chapman_shaoxing.json"
+    },
+    {
+      "plot": 2,
+      "model": "mamba",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 0,
+      "value": 0.2261471911898304,
+      "json": "results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_chapman_shaoxing.json"
+    },
+    {
+      "plot": 2,
+      "model": "resnet1d",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 0,
+      "value": 0.2991630404559815,
+      "json": "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_cpsc2018_to_chapman_shaoxing.json"
+    },
+    {
+      "plot": 2,
+      "model": "gru",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 0,
+      "value": 0.3378925343137871,
+      "json": "results/phase3_cross_dataset/gru/gru_chapman_shaoxing_to_ptbxl.json"
+    },
+    {
+      "plot": 2,
+      "model": "mamba",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 0,
+      "value": 0.3870107342619773,
+      "json": "results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_ptbxl.json"
+    },
+    {
+      "plot": 2,
+      "model": "resnet1d",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 0,
+      "value": 0.3545257169901357,
+      "json": "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_chapman_shaoxing_to_ptbxl.json"
+    },
+    {
+      "plot": 2,
+      "model": "gru",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 0,
+      "value": 0.33569506224049595,
+      "json": "results/phase3_cross_dataset/gru/gru_chapman_shaoxing_to_cpsc2018.json"
+    },
+    {
+      "plot": 2,
+      "model": "mamba",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 0,
+      "value": 0.359960549765735,
+      "json": "results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_cpsc2018.json"
+    },
+    {
+      "plot": 2,
+      "model": "resnet1d",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 0,
+      "value": 0.3439728992800318,
+      "json": "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_chapman_shaoxing_to_cpsc2018.json"
+    },
+    {
+      "plot": 3,
+      "model": "gru",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 10,
+      "value": 0.4409877389121108,
+      "json": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "mamba",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 10,
+      "value": 0.40942800901601334,
+      "json": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "resnet1d",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 10,
+      "value": 0.4601018735806858,
+      "json": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "gru",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 10,
+      "value": 0.3872336649371901,
+      "json": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "mamba",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 10,
+      "value": 0.3881304806255985,
+      "json": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "resnet1d",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 10,
+      "value": 0.4191663387272124,
+      "json": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "gru",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 10,
+      "value": 0.5364429718746785,
+      "json": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "mamba",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 10,
+      "value": 0.5160114369288997,
+      "json": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "resnet1d",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 10,
+      "value": 0.47057660143793295,
+      "json": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "gru",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 10,
+      "value": 0.4222607090043922,
+      "json": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "mamba",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 10,
+      "value": 0.38771272699159476,
+      "json": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "resnet1d",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 10,
+      "value": 0.42390387628544063,
+      "json": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "gru",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 10,
+      "value": 0.5305711912925984,
+      "json": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "mamba",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 10,
+      "value": 0.5506256626056175,
+      "json": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "resnet1d",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 10,
+      "value": 0.5350250490198749,
+      "json": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "gru",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 10,
+      "value": 0.516627700808651,
+      "json": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "mamba",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 10,
+      "value": 0.4974383765430353,
+      "json": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 3,
+      "model": "resnet1d",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 10,
+      "value": 0.520466672734616,
+      "json": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_10/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "gru",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 100,
+      "value": 0.584836744222486,
+      "json": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "mamba",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 100,
+      "value": 0.5194871380409379,
+      "json": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "resnet1d",
+      "source": "ptbxl",
+      "target": "cpsc2018",
+      "fraction": 100,
+      "value": 0.568776318903743,
+      "json": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "gru",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 100,
+      "value": 0.5225199037341184,
+      "json": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "mamba",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 100,
+      "value": 0.5192951159617407,
+      "json": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "resnet1d",
+      "source": "ptbxl",
+      "target": "chapman_shaoxing",
+      "fraction": 100,
+      "value": 0.5470056922417482,
+      "json": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "gru",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 100,
+      "value": 0.5788934854036931,
+      "json": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "mamba",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 100,
+      "value": 0.5965877346415253,
+      "json": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "resnet1d",
+      "source": "cpsc2018",
+      "target": "ptbxl",
+      "fraction": 100,
+      "value": 0.5854189185326882,
+      "json": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "gru",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 100,
+      "value": 0.5477273201486816,
+      "json": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "mamba",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 100,
+      "value": 0.5376049393372254,
+      "json": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "resnet1d",
+      "source": "cpsc2018",
+      "target": "chapman_shaoxing",
+      "fraction": 100,
+      "value": 0.5774124637062611,
+      "json": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "gru",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 100,
+      "value": 0.559355586210309,
+      "json": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "mamba",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 100,
+      "value": 0.6278792578832573,
+      "json": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "resnet1d",
+      "source": "chapman_shaoxing",
+      "target": "ptbxl",
+      "fraction": 100,
+      "value": 0.5988849919347276,
+      "json": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "gru",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 100,
+      "value": 0.5906695444087794,
+      "json": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "mamba",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 100,
+      "value": 0.5582374114022864,
+      "json": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_100/seed_42/test_metrics.json"
+    },
+    {
+      "plot": 4,
+      "model": "resnet1d",
+      "source": "chapman_shaoxing",
+      "target": "cpsc2018",
+      "fraction": 100,
+      "value": 0.5536555181364459,
+      "json": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_100/seed_42/test_metrics.json"
+    }
+  ],
+  "source_files_unchanged": true,
+  "input_sha256": {
+    "thesis_results/tables/in_domain_results.csv": "e6141e841e970f6c323f25fe2373bc8a6ed86c04edff6a2deafea2581486514f",
+    "results/phase2_results_summary.csv": "a5de791db2fab2f39d50609e20774d202290f411ed37873a343164aef3555cd9",
+    "runs/phase2/ptbxl/rnn/test_metrics.json": "9022391ea94131d5eded1bf091f10f364fce9e101f968ff08cce0e3804ee9934",
+    "runs/phase2/ptbxl/lstm/test_metrics.json": "f5df9b0fc96f89c8b299f5b6d4466d3c7eeaee5a3dcab4d897bf6b55e3a7ccad",
+    "runs/phase2/ptbxl/gru/test_metrics.json": "63fe0a10155faea9ca9a872920ae4562d949ee22fc6a8d40b4c4b2c714fa52c6",
+    "runs/phase2/ptbxl/resnet1d/test_metrics.json": "c6d0c78b3271e23dfd158643b3ef50a3aea84bfde3e753b897d312a4b4861a9b",
+    "runs/phase2/ptbxl/patchtst/test_metrics.json": "8a53e95f3b4bd598c01361e7c62bb8fda6e71ba875c380572b954df7d2a40dc2",
+    "runs/phase2/ptbxl/mamba/test_metrics.json": "981785b0f433ccd4d9266e753acb09dcd05b5623335e00db71b0221e042ea7de",
+    "runs/phase2/cpsc2018/rnn/test_metrics.json": "185869bbe850c8beeaa6f144cda48d67b887985566b10de77db17a139095ed00",
+    "runs/phase2/cpsc2018/lstm/test_metrics.json": "1b000155e1878ff17d2f76af4de3f1da5044b34ce9eef5c840c629aac6c56a99",
+    "runs/phase2/cpsc2018/gru/test_metrics.json": "d910bf8058e25f77d71def99971a44ea5a5831e4611cc9006d4386a06252de0e",
+    "runs/phase2/cpsc2018/resnet1d/test_metrics.json": "792ba68cba76380f1fcc556a6737e8263584224e2ce0f5401e20d96585f7c579",
+    "runs/phase2/cpsc2018/patchtst/test_metrics.json": "0257bee1a92d1bb62e137c2f06cef88410335a6497810989cb43a25d669742ae",
+    "runs/phase2/cpsc2018/mamba/test_metrics.json": "2c4d7c6dddfad605e4cc2a42e994e3d32ee644321a6a8ff5b64c073a35434b3f",
+    "runs/phase2/chapman_shaoxing/rnn/test_metrics.json": "94fb0c62621a61774c1e43883dd1ba97013796faee83a29b82861e63f15a96db",
+    "runs/phase2/chapman_shaoxing/lstm/test_metrics.json": "33e28b344e3fce19d45cdd9a1e647998916e360fa3cbec1ca4cb22f07b56a8f7",
+    "runs/phase2/chapman_shaoxing/gru/test_metrics.json": "49753ce10a3257c2f0351d03318375f067167f53100fe4e056a9408ecbc3bd8f",
+    "runs/phase2/chapman_shaoxing/resnet1d/test_metrics.json": "aef6ae88104c5bafaddae9297e5d985c113c4cd3d57221166f74e93ba5a3d5b6",
+    "runs/phase2/chapman_shaoxing/patchtst/test_metrics.json": "bbc939f29b923874dc8d7adcb293a15fdc5f7fb10d767984435f818109c98aba",
+    "runs/phase2/chapman_shaoxing/mamba/test_metrics.json": "bd35fe4cc0b030d22b558cc08233c3fd97d019b9a9513c922b1cdfee0bd5f5ad",
+    "thesis_results/tables/zero_shot_results.csv": "2774e240f260049faff22ff28f8eb80adf43515db43234258e8a43d40ad6f0d7",
+    "thesis_results/tables/fine_tuning_results.csv": "7b71e6695bfd703bc40ea0b8caa38d2d4c02d29acf069e0122879745b1ea6cd3",
+    "thesis_results/tables/adaptation_results.csv": "0e2a73014aff3f9c0990565508c45993379acaf8d102929c2a11c62efab61a2d",
+    "results/phase3_cross_dataset/gru/gru_ptbxl_to_cpsc2018.json": "7265e720f36ea52f1164d72315cbde59788b8b6e04fc49207e3282c97b722bd4",
+    "results/phase3_cross_dataset/mamba/mamba_ptbxl_to_cpsc2018.json": "f6528e5f33a9da3046f6e6f965f0f1b90ecc3efc92584f02fd74efcb08f47d22",
+    "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_ptbxl_to_cpsc2018.json": "401165c969dab7b8c1739be8463b6eef9b70d2874ca158986d7bcccadd9f9ed4",
+    "results/phase3_cross_dataset/gru/gru_ptbxl_to_chapman_shaoxing.json": "ca63e8e4a10b51c0b206cea46ed06a34b4978b14d2ac5728cb66fe0958891878",
+    "results/phase3_cross_dataset/mamba/mamba_ptbxl_to_chapman_shaoxing.json": "23c1e7b7af47065ee094a7a938f0d525a10ad5eb6fec12f1ad4cfae870032a6d",
+    "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_ptbxl_to_chapman_shaoxing.json": "427c21e41192d0fb37f17a106aefabd275ffa0f353bf84505113f53a219e7e7a",
+    "results/phase3_cross_dataset/gru/gru_cpsc2018_to_ptbxl.json": "5cf52bd5418adc927b213d5ea8e3b16d21fbdf59eacee53ee1a70d6d4d690ab0",
+    "results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_ptbxl.json": "df04f62adca42f87467ca360fec0a0c75213284119208904e494e22a840ad72b",
+    "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_cpsc2018_to_ptbxl.json": "04383d59b636e14ca5770a87f4b04e7cc89166bc1575724cd6822db262126605",
+    "results/phase3_cross_dataset/gru/gru_cpsc2018_to_chapman_shaoxing.json": "2ca0e8e1bcf43db02576f25042895c7736aecdf716abe3b8bad5fe251292be13",
+    "results/phase3_cross_dataset/mamba/mamba_cpsc2018_to_chapman_shaoxing.json": "1725ff5923d4f4aea70f702a6296191e60e9c30b827890467e92f46f4c62bc2e",
+    "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_cpsc2018_to_chapman_shaoxing.json": "fbe4ac8e7093900f3d9a775e61b740b36f0ec662d25e47589eef16c9b4fa5d59",
+    "results/phase3_cross_dataset/gru/gru_chapman_shaoxing_to_ptbxl.json": "524ef1f447e4d1c6d1f74ba729327e53a11bff316465bc915fdd74deb6afd784",
+    "results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_ptbxl.json": "c96f7fcbdb21a412de7219bb8b061bf8c59beebeb160be63c075c9c5b14cc5ef",
+    "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_chapman_shaoxing_to_ptbxl.json": "45a301c0edead0410bc6eb8ca39b3348a4b9dbc075730f3969e965b6c29322a4",
+    "results/phase3_cross_dataset/gru/gru_chapman_shaoxing_to_cpsc2018.json": "8ae4da82af16da042c6e1899da3312bbde9ffc782396f3f7eb96fcf2b8ae8ba1",
+    "results/phase3_cross_dataset/mamba/mamba_chapman_shaoxing_to_cpsc2018.json": "95554badf49b474d300a7f9962ae16ea0d7341fb515b6a11d5a85daa4cd1983d",
+    "runs/Phase 4.1/phase3_zero_shot/resnet1d/resnet1d_chapman_shaoxing_to_cpsc2018.json": "868464e45e905ba88b4487d1caf3d3c20f5b8eed6d47d43d9488fb6b39ec8f34",
+    "runs/phase4/ptbxl_to_cpsc2018/gru/frac_10/seed_42/test_metrics.json": "728365c2b97e9fb528de215db657ef5d35f2241df531e4de43c8061d313054ff",
+    "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/test_metrics.json": "6a0d7b742bd340994440855df954e7a0eaf9d4cce8c94a6f31a499a62522eab5",
+    "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_10/seed_42/test_metrics.json": "d77d909e580d6b71d77284e3ec570e7b7ce82df192f4055a29861fc49425e475",
+    "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_10/seed_42/test_metrics.json": "cfdb7584adcd0382b5f5687331649129365ac3a8bdbfab32e7289c68797ef54a",
+    "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_10/seed_42/test_metrics.json": "b0ab02d5270a2b2e558ef0f402904cac2fa3e48acad46fc2bf65ddee9a4a0b71",
+    "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_10/seed_42/test_metrics.json": "9f0c61d63695e04367eaddb00dc4e8299bc3d20c65ea6f03702692ca63f58225",
+    "runs/phase4/cpsc2018_to_ptbxl/gru/frac_10/seed_42/test_metrics.json": "be9cf49f3dd3c1701a8636dddf8695bb9a9dc8e93389c4e9664cd59e52446d11",
+    "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_10/seed_42/test_metrics.json": "120e19c78d01a0c5e6f27228008d6bb679bf550e1a18a390dc0b9420a2eaa9dd",
+    "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_10/seed_42/test_metrics.json": "ee5d6ea2ab33985fce912be50af6184b7598ec07eb7d49721b44ebf8d678ea70",
+    "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_10/seed_42/test_metrics.json": "04e23056e97f2d0247e7d4b93b06a0cbf6937fc6eb34350a8154bf14c1434fac",
+    "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_10/seed_42/test_metrics.json": "f15be5065587024b95479ef7cb696481f9c9db2f03a5dfda3db830f3982c6e02",
+    "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_10/seed_42/test_metrics.json": "19cea31ffb3c7741eec5bc2fd07c01895356ab0e258951384dbb35784421098a",
+    "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_10/seed_42/test_metrics.json": "87ad3dd5fa63b3303dcf9595f5506e132b79f390164da48ce77345b127928fcd",
+    "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_10/seed_42/test_metrics.json": "82e4e8b157b7ee0826dbfe1aa17586a2eddae07c5fb7693dade3386eab883626",
+    "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_10/seed_42/test_metrics.json": "ade01345384dc0d917900db01c3f80c746fed96c0df74d3f72861cab014da938",
+    "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_10/seed_42/test_metrics.json": "f438e62e062c7097d3ffe0060c3a23189d51cfa4a8e00a284e8f2d04634586b2",
+    "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_10/seed_42/test_metrics.json": "30b69b4d750bef03173802e7e59d677012dd854cc37c30e700dfb2158314c1f6",
+    "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_10/seed_42/test_metrics.json": "e5e0de4bef9c307d56951c69d323ca1adff4fe817b85ff2f27902392b70503ca",
+    "runs/phase4/ptbxl_to_cpsc2018/gru/frac_100/seed_42/test_metrics.json": "782cbbf1d3c054d02a87f9cb4f34e38359c79c7c996725fa0849a1685d94da35",
+    "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_100/seed_42/test_metrics.json": "ec399761a37f601c473d4093fcc2a330d56d764a40c4350cbd6d7b3ce337c3a9",
+    "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_100/seed_42/test_metrics.json": "ea326b2b6f7c991e1b61a16164230a9fbdfcd6f0113405a3d1b90a8ecda14389",
+    "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_100/seed_42/test_metrics.json": "a0d9f8fab8001d95f1cb9f715bba1b137a81de6f5ea7b0b8ac2d05afec382739",
+    "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_100/seed_42/test_metrics.json": "0470d9c51966439809e31be06bcd38f4fe7af110679e2e4ca8389a1219e9789c",
+    "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_100/seed_42/test_metrics.json": "1f0de52588939b2cf9fbbc2984bd240cfa29ed32bba1668713029142a78c86cb",
+    "runs/phase4/cpsc2018_to_ptbxl/gru/frac_100/seed_42/test_metrics.json": "df6575bb48bd1d6e6e649bc6919bed4e2902db0ebd88e5fb6a4e329ad6f0be73",
+    "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_100/seed_42/test_metrics.json": "8b0c521764c12a719d00eb2eba397e6d83a72deef99f151345dcef8e350518d4",
+    "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_100/seed_42/test_metrics.json": "dbb1ac15351806ddd40d66311c193313cfebadba8aed951b7f1b5f13cbc79b16",
+    "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_100/seed_42/test_metrics.json": "12b40ec92ddcb8db93b91c24a782c47042142f6a42de3a37bedf78e6864d9d6b",
+    "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_100/seed_42/test_metrics.json": "fd97d76d2b75ab2b1f3d61fe92dae7e54c4966f28771512a483aaf6dfaba381b",
+    "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_100/seed_42/test_metrics.json": "0adc7fb7253fcfed855ccd683c660a2d3efb15b19bf035894537ddc6a5c7a291",
+    "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_100/seed_42/test_metrics.json": "d7c8d7a00e13ae0311da27cb69475fc65a39483f8ef5e7940455617dbe05b487",
+    "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_100/seed_42/test_metrics.json": "090e41c8da4bae715fe347c01c02b0513fd00aded3e6565df16d55b326995129",
+    "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_100/seed_42/test_metrics.json": "94c2c59543bf8762cbe6652db6d86c803b67cd375d06aad49dc51d7214a8c936",
+    "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_100/seed_42/test_metrics.json": "0c9966374e7027aa9c3cc6923ba356b51acc688199f9270ff57e6fb612160d44",
+    "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_100/seed_42/test_metrics.json": "dfd4e9ba60723108e9a3bf1d24fe089b9c7e73dbf761708bc460727323639a50",
+    "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_100/seed_42/test_metrics.json": "4d529747a60dd08150bb0d8e76745672d6991bd4472b1f3b56d5e82d9efbf996"
+  }
+}

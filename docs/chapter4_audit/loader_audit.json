@@ -1,0 +1,209 @@
+[
+  {
+    "dataset": "ptbxl",
+    "split": "train",
+    "records": 15276,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "ptbxl__id-10000__name-10000_lr.txt",
+      "ptbxl__id-10001__name-10001_lr.txt"
+    ]
+  },
+  {
+    "dataset": "ptbxl",
+    "split": "val",
+    "records": 2217,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "ptbxl__id-10010__name-10010_lr.txt",
+      "ptbxl__id-10013__name-10013_lr.txt"
+    ]
+  },
+  {
+    "dataset": "ptbxl",
+    "split": "test",
+    "records": 4306,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "ptbxl__id-10006__name-10006_lr.txt",
+      "ptbxl__id-10008__name-10008_lr.txt"
+    ]
+  },
+  {
+    "dataset": "cpsc2018",
+    "split": "train",
+    "records": 7165,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "cpsc2018__id-A0001__name-A0001.txt",
+      "cpsc2018__id-A0004__name-A0004.txt"
+    ]
+  },
+  {
+    "dataset": "cpsc2018",
+    "split": "val",
+    "records": 1043,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "cpsc2018__id-A0005__name-A0005.txt",
+      "cpsc2018__id-A0010__name-A0010.txt"
+    ]
+  },
+  {
+    "dataset": "cpsc2018",
+    "split": "test",
+    "records": 2122,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "cpsc2018__id-A0002__name-A0002.txt",
+      "cpsc2018__id-A0003__name-A0003.txt"
+    ]
+  },
+  {
+    "dataset": "chapman_shaoxing",
+    "split": "train",
+    "records": 31774,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "chapman_shaoxing__id-JS00001__name-JS00001.txt",
+      "chapman_shaoxing__id-JS00002__name-JS00002.txt"
+    ]
+  },
+  {
+    "dataset": "chapman_shaoxing",
+    "split": "val",
+    "records": 4496,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "chapman_shaoxing__id-JS00012__name-JS00012.txt",
+      "chapman_shaoxing__id-JS00013__name-JS00013.txt"
+    ]
+  },
+  {
+    "dataset": "chapman_shaoxing",
+    "split": "test",
+    "records": 8882,
+    "signal_shape": [
+      2,
+      12,
+      1000
+    ],
+    "target_shape": [
+      2,
+      6
+    ],
+    "dtype": "torch.float32",
+    "fs": [
+      100,
+      100
+    ],
+    "record_ids": [
+      "chapman_shaoxing__id-JS00005__name-JS00005.txt",
+      "chapman_shaoxing__id-JS00008__name-JS00008.txt"
+    ]
+  }
+]

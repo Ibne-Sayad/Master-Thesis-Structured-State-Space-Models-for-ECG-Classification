@@ -1,0 +1,42 @@
+% Requires \usepackage{booktabs}. Values verified against 54 saved test JSONs.
+\begin{table}[tbp]
+\centering
+\caption{Cross-dataset test Macro-F1 for GRU, Mamba, and ResNet1D before and after target-domain adaptation. Zero-shot (0\%) uses no target-domain training; 10\% and 100\% denote fractions of target-domain training data used for fine-tuning with seed 42. Bold indicates the highest full-precision Macro-F1 among the three models for each direction and fraction; apparent ties can result from rounding to three decimals. Results describe single runs and do not establish statistical significance.}
+\label{tab:cross_dataset_adaptation_f1}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Source $\to$ Target & Model & Zero-shot & \multicolumn{2}{c}{Fine-tuning} \\
+\cmidrule(lr){4-5}
+ & & (0\%) & (10\%) & (100\%) \\
+\midrule
+PTB-XL $\to$ CPSC2018 & GRU & 0.394 & 0.441 & \textbf{0.585} \\
+ & Mamba & \textbf{0.395} & 0.409 & 0.519 \\
+ & ResNet1D & 0.395 & \textbf{0.460} & 0.569 \\
+\addlinespace[3pt]
+PTB-XL $\to$ Chapman--Shaoxing & GRU & 0.308 & 0.387 & 0.523 \\
+ & Mamba & \textbf{0.315} & 0.388 & 0.519 \\
+ & ResNet1D & 0.303 & \textbf{0.419} & \textbf{0.547} \\
+\addlinespace[3pt]
+CPSC2018 $\to$ PTB-XL & GRU & 0.359 & \textbf{0.536} & 0.579 \\
+ & Mamba & \textbf{0.361} & 0.516 & \textbf{0.597} \\
+ & ResNet1D & 0.324 & 0.471 & 0.585 \\
+\addlinespace[3pt]
+CPSC2018 $\to$ Chapman--Shaoxing & GRU & 0.267 & 0.422 & 0.548 \\
+ & Mamba & 0.226 & 0.388 & 0.538 \\
+ & ResNet1D & \textbf{0.299} & \textbf{0.424} & \textbf{0.577} \\
+\addlinespace[3pt]
+Chapman--Shaoxing $\to$ PTB-XL & GRU & 0.338 & 0.531 & 0.559 \\
+ & Mamba & \textbf{0.387} & \textbf{0.551} & \textbf{0.628} \\
+ & ResNet1D & 0.355 & 0.535 & 0.599 \\
+\addlinespace[3pt]
+Chapman--Shaoxing $\to$ CPSC2018 & GRU & 0.336 & 0.517 & \textbf{0.591} \\
+ & Mamba & \textbf{0.360} & 0.497 & 0.558 \\
+ & ResNet1D & 0.344 & \textbf{0.520} & 0.554 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

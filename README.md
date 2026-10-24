@@ -1,289 +1,201 @@
 # Structured State Space Models for Cardiovascular Disease Classification using ECG Signals
 
-## Overview
+Experimental code and evidence for the FAU master's thesis by Ibne Sayad, supervised by Dr.-Ing. Tomás Arias Vergara.
 
-This repository supports a Master's thesis on multi-label classification of 12-lead electrocardiograms (ECGs) across heterogeneous clinical datasets. The central research question is whether Structured State Space Models, represented by Mamba, provide useful performance and transfer characteristics relative to established recurrent, convolutional, and transformer-based deep learning baselines.
+## Purpose and scope
 
-The experimental programme studies three related settings:
+This project compares recurrent, convolutional, transformer, and selective state-space models for multilabel classification of 12-lead ECGs. It studies in-domain classification, cross-dataset generalization, and adaptation with limited target-training data. Results are descriptive under the recorded experimental conditions; they do not establish clinical validity or statistical equivalence between architectures.
 
-- **in-domain performance**, where training and evaluation use partitions from the same dataset;
-- **cross-dataset generalization**, where a source-trained checkpoint is evaluated zero-shot on another dataset; and
-- **target-domain fine-tuning**, where a source-trained checkpoint is adapted using limited labelled data from the target training partition.
+**Two reproduction tasks are different:**
 
-The repository contains data-manifest preparation, model implementations, training and evaluation pipelines, HPC orchestration, saved experiment metadata, and derived analyses. Reported results are descriptive for the recorded experimental conditions and should not be interpreted as clinical validation.
+1. **Reconstruct saved results:** read the original JSON artifacts and rebuild tables/figures. This does not train or evaluate models. The submission validation compares nine existing CSVs against 98 original JSON artifacts.
+2. **Retrain or reevaluate:** execute models using datasets, checkpoints, an appropriate environment, and the recorded protocol. Historical seeds, upstream dataset preparation, and original environments are partly unavailable. Exact numerical reproduction is not claimed.
 
-## Objectives
+See [submission instructions and limitations](docs/SUBMISSION.md) and [review of newly included assets](docs/SUBMISSION_SOURCE_REVIEW.md).
 
-The project aims to:
+## Experiments and preserved evidence
 
-1. build a consistent multi-label ECG classification pipeline across PTB-XL, CPSC2018, and Chapman–Shaoxing;
-2. compare Mamba with RNN, GRU, LSTM, ResNet1D, and PatchTST baselines under a shared preprocessing and evaluation protocol;
-3. select suitable GRU and Mamba architectures using validation performance;
-4. quantify performance degradation under cross-dataset zero-shot transfer;
-5. measure how target-domain performance changes as the amount of labelled target training data increases; and
-6. preserve the configurations, checkpoints, splits, sample selections, metrics, and provenance needed to audit each experiment.
+| Experiment family | Recorded coverage | Canonical evidence |
+|---|---|---|
+| Phase 2 original baselines | RNN, LSTM, GRU, ResNet1D, PatchTST, Mamba on all three datasets: 18 runs | `runs/phase2/<dataset>/<model>/` |
+| GRU/Mamba architecture selection | 10 PTB-XL candidates and four selected-model runs on the other datasets | `results/architecture_search/` |
+| Phase 3 zero-shot | GRU/Mamba: six external directions each, plus same-domain checks | `results/phase3_cross_dataset/{gru,mamba}/` |
+| Phase 4 fine-tuning | GRU/Mamba: six directions each at 10% and 100%, seed 42 | `runs/phase4/` |
+| Additional data efficiency | GRU/Mamba PTB-XL to CPSC2018 at 1%, 5%, 25%; complements 10%/100% | `runs/phase4/ptbxl_to_cpsc2018/` |
+| Phase 4.1 ResNet1D extension | Six zero-shot directions; six directions at 10% and 100% fine-tuning | `runs/Phase 4.1/{phase3_zero_shot/resnet1d,resnet1d_phase4}/` |
+| Phase 4.1 hybrids | GRU→Mamba, Mamba→GRU, ResNet1D→Mamba, Mamba→ResNet1D on all three datasets: 12 runs | `runs/Phase 4.1/hybrids/` |
+| Frozen TiRex | Three source-trained linear heads; six external transfers; frozen features | `runs/Phase 4.1/tirex/` |
+| Class balancing | Weighted-sampling PTB-XL GRU, seed 42 | `runs/Phase 4.1/balanced_class/ptbxl/gru/` |
 
-## Repository Structure
+An additional PTB-XL Autoformer result exists in the historical master table. It is preserved but is outside the six core standalone baselines. Pilot/smoke runs and the existence of a launcher do not establish additional completed experiments. The Mamba implementation is the repository's **Mamba-style selective SSM** in `src/models/mamba.py`; no external `mamba_ssm` package is required.
 
-The following tree was generated from the current checkout. Local implementation details such as `.git/` and `.venv/` and the many individual generated files below `results/` and `runs/` are summarized rather than expanded.
+## Repository structure
 
 ```text
-.
-├── backups/                     # Archived Phase 3 result snapshots
-├── configs/
-│   ├── ecg_3_datasets.yaml      # Shared data, training, label, and model settings
-│   ├── phase4_checkpoints.yaml  # Model/source checkpoint registry
-│   └── phase4_finetune.yaml     # Experiment-neutral Phase 4 template
-├── data/
-│   ├── README.md                # Local dataset placement instructions
-│   ├── metadata.csv             # Record metadata and unified labels (local/ignored)
-│   ├── split_manifest.csv       # Dataset train/validation/test assignments (local/ignored)
-│   ├── signals.tar              # Preprocessed NPZ signals (local/ignored)
-│   └── processed/               # Generated model-ready manifest (local/ignored)
-├── docs/                        # HPC and Phase 4 workflow documentation
-├── notebooks/                   # Dataset exploration and visual analysis
-├── results/
-│   ├── architecture_search/     # Selected models, checkpoints, and search summaries
-│   ├── phase2_final/            # Consolidated in-domain analyses
-│   ├── phase3_cross_dataset/    # Canonical zero-shot metrics, tables, and figures
-│   └── phase4_analysis/         # Fine-tuning summary, deltas, report, and figures
-├── runs/
-│   ├── phase2/                  # Per-dataset training outputs
-│   └── phase4/                  # Fine-tuning runs and deterministic subset manifests
-├── scripts/
-│   ├── slurm/                   # Generic Slurm entry points
-│   ├── run_phase2.py            # Phase 2 experiment launcher
-│   ├── run_phase3_*_eval.py     # Phase 3 GRU and Mamba transfer evaluation
-│   ├── run_phase4_finetune.py   # Phase 4 Python entry point
-│   ├── submit_phase4.sh         # Parameterized Phase 4 submission helper
-│   ├── phase4_hpc.py            # Phase 4 preflight/postflight validation
-│   └── analyze_phase4_results.py # Reproducible Phase 4 analysis
-├── src/
-│   ├── datasets/                # Tar-backed unified ECG dataset loader
-│   ├── models/                  # RNN, GRU, LSTM, ResNet1D, PatchTST, and Mamba
-│   └── training/                # Training, metrics, architecture, and Phase 4 logic
-├── tests/                        # Phase 4 pipeline and HPC validation tests
-├── .gitignore
-├── README.md
-└── requirements.txt
+configs/           Shared model/data settings, checkpoint registry, batch templates
+src/datasets/      Tar-backed dataset loader
+src/models/        Standalone models, hybrids, frozen TiRex wrapper
+src/training/      Training, fine-tuning, metrics, frozen-feature/head workflow
+scripts/           Launchers, analyses, figure generators, submission packager
+scripts/slurm/     Linux/Slurm wrappers
+runs/              Original run evidence, mostly outside Git
+results/           Architecture search and historical/derived analyses
+thesis_results/    Traceable CSV/LaTeX tables and figure outputs/generators
+docs/              Workflow documentation and dated audit evidence
+notebooks/         Dataset exploration
+submission/        Generated inventories, validation, and ignored selective archives
+data/              Authorized harmonized dataset bundle, outside Git
 ```
 
-`data/` and `runs/` contain scientific or reproducibility artifacts that are intentionally excluded from Git because of size or access constraints. Canonical thesis outputs under `results/` are versionable and should be reviewed for inclusion in milestone commits. None of these directories should be treated as a disposable build directory.
+Preserve `runs/Phase 4.1/` including its space and capitalization. Historical audit documents describe their inspection dates and do not supersede the current submission manifest.
 
-## Datasets
+## Datasets and input representation
 
-The experiments use a supervisor-provided, harmonized package derived from three public 12-lead ECG resources. The current split manifest contains 77,281 records: 21,799 PTB-XL, 10,330 CPSC2018/CPSC-Extra, and 45,152 Chapman–Shaoxing records. These are the counts in this repository's prepared corpus, not necessarily the headline counts of every upstream release.
+The experiments use a supervisor-provided harmonized package derived from PTB-XL, CPSC2018/CPSC-Extra, and the large-scale Chapman-Shaoxing-labelled arrhythmia corpus. The prepared corpus contains 77,281 records: 21,799 PTB-XL, 10,330 CPSC, and 45,152 Chapman-labelled records. These are package counts, not independently verified original-release patient counts.
 
-| Dataset | Upstream source | Original ECG characteristics | Repository representation |
-|---|---|---|---|
-| **PTB-XL** | [PhysioNet PTB-XL](https://physionet.org/content/ptb-xl/1.0.0/) | Clinical 12-lead, 10-second ECGs distributed at 100 and 500 Hz | Preprocessed 100 Hz, `1000 × 12` NumPy arrays in compressed `.npz` members |
-| **CPSC2018** | CPSC2018 and CPSC-Extra as distributed with the [PhysioNet/CinC Challenge 2020 data](https://physionet.org/content/challenge-2020/1.0.2/) | 12-lead recordings, originally 6–60 seconds at 500 Hz | Preprocessed 100 Hz, `1000 × 12` NumPy arrays in compressed `.npz` members |
-| **Chapman–Shaoxing** | [PhysioNet large-scale 12-lead arrhythmia database](https://physionet.org/content/ecg-arrhythmia/1.0.0/) | 12-lead ECGs recorded at 500 Hz | Preprocessed 100 Hz, `1000 × 12` NumPy arrays in compressed `.npz` members |
+Obtain the authorized package separately; cloning Git does not provide the signals:
 
-The project reads each signal directly from `data/signals.tar`. The preparation script merges `metadata.csv` and `split_manifest.csv` one-to-one, validates split names and referenced tar members, and writes `data/processed/ecg_3_datasets/manifest.csv`. The loader accepts either channel orientation, center-crops longer inputs, zero-pads shorter inputs, applies per-lead z-score normalization, and returns tensors shaped `[12, 1000]`.
+```text
+data/metadata.csv
+data/split_manifest.csv
+data/signals.tar
+data/processed/ecg_3_datasets/manifest.csv
+```
 
-All datasets use the same ordered multi-label target space:
+`data/README.md` describes placement. If the prepared manifest is unavailable, create it with `scripts/prepare_ecg_3_datasets.py`. That script joins supplied labels and split assignments; it does not reconstruct upstream harmonization or generate the original splits. Do not regenerate an existing submitted manifest in place.
+
+The loader reads NPZ members directly from the tar archive. Archived signals are sampled at 100 Hz with 12 channels; CPSC recordings can exceed 1,000 samples. The loader center-crops or right-pads to 1,000 samples, then applies per-record/per-lead z-score normalization. Models receive `[batch, 12, 1000]`. Targets are multilabel, ordered:
 
 ```text
 NORM, MI, STTC, CD, HYP, OTHER
 ```
 
-These labels represent normal ECG, myocardial infarction, ST/T changes, conduction disturbance, hypertrophy, and other diagnoses. The exact encoded columns are defined in `configs/ecg_3_datasets.yaml` and `src/datasets/ecg_3_datasets.py`.
+The supplied original-to-six diagnosis mapping, OTHER/all-zero-label semantics, resampling/filter settings, and split-generation protocol are not fully available. Stored patient IDs are record-derived: record-disjoint assignments do **not** establish person-disjoint splits. See `docs/chapter4_evidence_report.md` for evidence and limitations. One original ECG recording preserved for illustration does not resolve corpus-wide provenance.
 
-## Experimental Pipeline
+## Environment setup
 
-### Phase 1 — Dataset preparation
-
-`scripts/prepare_ecg_3_datasets.py` constructs the model-ready manifest from the provided metadata and official split assignments while keeping the signal archive intact. `scripts/smoke_test_dataset.py` verifies that samples can be read from each split. Dataset exploration is recorded in `notebooks/ecg_3_datasets_analysis.ipynb`.
-
-### Phase 2 — In-domain baselines and architecture optimization
-
-Models are trained and evaluated separately on the PTB-XL, CPSC2018, and Chapman–Shaoxing partitions using `scripts/run_phase2.py` and `src/training/train.py`. Completed baseline runs cover:
-
-- RNN
-- GRU
-- LSTM
-- ResNet1D
-- PatchTST
-- Mamba
-
-The training pipeline saves the resolved configuration, epoch histories, `last.pt`, the validation-selected `best.pt`, and test metrics. Architecture-search artifacts under `results/architecture_search/` document the GRU and Mamba configurations selected for subsequent transfer experiments. Checkpoints are selected by maximum validation Macro AUROC; the held-out test split is evaluated only after selection.
-
-### Phase 3 — Cross-dataset zero-shot evaluation
-
-Phase 3 evaluates source-trained GRU and Mamba checkpoints on all target datasets without updating model weights using target-domain data. Source architecture and weights are restored from the saved checkpoint, while the common input representation, label order, and fixed decision threshold are retained. The canonical per-transfer JSON files and aggregate analyses are stored in `results/phase3_cross_dataset/`.
-
-The zero-shot protocol is therefore:
-
-```text
-source training and validation → source best.pt → target test evaluation
-```
-
-No target training or validation records are used to adapt a Phase 3 model.
-
-### Phase 4 — Target-domain fine-tuning
-
-Phase 4 starts from a registered source-domain GRU, Mamba, or ResNet1D checkpoint and fine-tunes all model parameters on a deterministic subset of the target dataset's **training** partition. Supported target fractions are 1%, 5%, 10%, 25%, and 100%. For a fixed transfer and seed, the subsets are prefixes of one seeded permutation and are therefore exactly nested.
-
-Validation and test sets are never subsampled. Each run trains on the selected target subset, evaluates every epoch on the complete target validation split, selects `best.pt` by maximum validation Macro AUROC, and evaluates that checkpoint once on the complete target test split. The output directory records the selected sample IDs, resolved configuration, histories, checkpoints, final metrics, and submission metadata.
-
-## HPC Workflow
-
-Phase 4 uses one parameterized workflow rather than experiment-specific Slurm copies:
-
-- `scripts/submit_phase4.sh` validates command-line parameters, derives the job name, log paths, GPU request, and scheduler options, then submits the generic job.
-- `scripts/slurm/phase4_finetune.slurm` activates the Linux environment, resolves all paths from the experiment parameters, enforces overwrite and concurrency protection, runs preflight validation, starts training, and checks the required outputs.
-- `scripts/phase4_hpc.py` resolves checkpoints, creates a per-run runtime configuration, creates or validates deterministic nested subsets, checks checkpoint compatibility, records SHA-256 provenance, and performs postflight consistency checks.
-- `configs/phase4_checkpoints.yaml` is the checkpoint registry keyed by model and source dataset. `--checkpoint` can override the registry explicitly.
-- `configs/phase4_finetune.yaml` is an experiment-neutral template. The resolved runtime file is saved as `submission_config.yaml` inside the run directory.
-
-The submission helper maps TinyGPU partitions to their required GPU GRES automatically:
-
-| Partition | GPU request |
-|---|---|
-| `work` | `gpu:1` |
-| `a100` | `gpu:a100:1` |
-| `v100` | `gpu:v100:1` |
-| `rtx3080` | `gpu:rtx3080:1` |
-
-Unknown partitions require an explicit `--gres` value, which keeps the helper portable without guessing cluster resources.
-
-Example submission from the repository root:
-
-```bash
-bash scripts/submit_phase4.sh \
-  --model mamba \
-  --source ptbxl \
-  --target cpsc2018 \
-  --fraction 25 \
-  --seed 42 \
-  --partition a100
-```
-
-The preflight and postflight checks cover configuration identity, checkpoint existence and architecture compatibility, split integrity, subset sizes and IDs, metadata and hashes, required outputs, one-GPU visibility, and completed-output overwrite protection. Consult `docs/phase4_hpc_submission.md` and `docs/HPC_GUIDE.md` before submitting new jobs.
-
-After confirming that Slurm reports `COMPLETED`, the output can be downloaded from the access host and verified locally:
-
-```bash
-scp -r <USER>@csnhr.nhr.fau.de:<REMOTE_REPO>/runs/phase4/<RUN> <LOCAL_DESTINATION>
-sha256sum <DOWNLOADED_CHECKPOINT>
-```
-
-Use `rsync -avh --progress` instead of `scp` for large or resumable transfers. Preserve the complete seed directory rather than copying metrics alone.
-
-## Current Results
-
-Phases 1–3 are complete, and the PTB-XL → CPSC2018 Mamba Phase 4 sweep is complete for seed 42. The table below uses the canonical Phase 3 zero-shot result and saved Phase 4 test metrics. Values are rounded to three decimal places for readability.
-
-| Target fraction | Training samples | Macro F1 | Macro AUROC | Macro AUPRC |
-|---:|---:|---:|---:|---:|
-| 0% (zero-shot) | 0 | 0.395 | 0.756 | 0.432 |
-| 1% | 72 | 0.387 | 0.769 | 0.436 |
-| 5% | 359 | 0.419 | 0.798 | 0.491 |
-| 10% | 717 | 0.409 | 0.821 | 0.513 |
-| 25% | 1,792 | 0.486 | 0.853 | 0.553 |
-| 100% | 7,165 | 0.519 | 0.880 | 0.589 |
-
-AUROC and AUPRC increase across this sweep, whereas Macro F1 is not monotonic. Because these results represent one model, one transfer direction, and one random seed, they do not by themselves establish statistical significance or generalization to other datasets, architectures, or clinical settings.
-
-## Generated Analysis
-
-The reproducible Phase 4 analysis is stored in `results/phase4_analysis/`:
-
-- `summary.csv` — canonical zero-shot and fine-tuning metrics;
-- `deltas.csv` — absolute and relative changes versus zero-shot and the preceding fraction;
-- `report.md` — experiment verification, training-history analysis, results, discussion, and limitations;
-- `fraction_vs_macro_f1.png`, `fraction_vs_macro_auroc.png`, and `fraction_vs_macro_auprc.png` — publication-quality adaptation curves; and
-- `scripts/analyze_phase4_results.py` — analysis and cross-checking script.
-
-Regenerate the derived analysis without rerunning training:
-
-```bash
-python scripts/analyze_phase4_results.py
-```
-
-## Reproducibility
-
-To reproduce the repository workflow:
-
-1. Clone the repository and record the Git commit used for the experiment.
-2. Create a Python 3.12 environment and install `requirements.txt`.
-3. Obtain the harmonized ECG package through the authorized project channel and place `metadata.csv`, `split_manifest.csv`, and `signals.tar` under `data/` as described in `data/README.md`.
-4. Generate and verify the model-ready manifest:
-
-   ```bash
-   python scripts/prepare_ecg_3_datasets.py
-   python scripts/smoke_test_dataset.py
-   ```
-
-5. Run the automated validation tests:
-
-   ```bash
-   python -m unittest discover -s tests -v
-   ```
-
-6. Reproduce in-domain runs with explicit datasets and models, for example:
-
-   ```bash
-   python scripts/run_phase2.py \
-     --datasets ptbxl cpsc2018 chapman_shaoxing \
-     --models rnn gru lstm resnet1d patchtst mamba
-   ```
-
-7. Preserve the selected Phase 2 checkpoints and run zero-shot transfer:
-
-   ```bash
-   python scripts/run_phase3_gru_eval.py
-   python scripts/run_phase3_mamba_eval.py
-   ```
-
-8. Register the intended source checkpoint in `configs/phase4_checkpoints.yaml` and submit each Phase 4 fraction with `bash scripts/submit_phase4.sh`. Keep the model, source, target, seed, Git commit, configuration, and checkpoint fixed when constructing a label-efficiency curve.
-9. Confirm every job's postflight checks and retain the entire output directory, including `submission_config.yaml`, `submission_metadata.json`, `selected_target_train_samples.csv`, histories, checkpoints, and `test_metrics.json`.
-10. Run `python scripts/analyze_phase4_results.py` to reconstruct the summary, deltas, report, and figures from the saved results.
-
-The dataset bundle is not distributed through Git. Exact numerical reproduction also depends on using the same data archive, split manifest, checkpoint bytes, random seed, software environment, and compatible CUDA/PyTorch runtime. SHA-256 values recorded in Phase 4 submission metadata should be compared when moving artifacts between systems.
-
-## Requirements
-
-The repository is currently developed and verified with **Python 3.12**. Create an isolated environment before installing dependencies.
+Python 3.12 is the project baseline. The requirements are compatibility specifications, not a recovered historical environment lock.
 
 PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Linux/HPC:
+Linux:
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-GPU jobs require a CUDA-compatible PyTorch installation appropriate for the cluster driver. Follow the cluster's PyTorch guidance if its module or package index differs from the generic installation in `requirements.txt`.
+For the ECG illustration, install `requirements-figures.txt`, which adds WFDB. For TiRex, use a separate environment and install both `requirements.txt` and `requirements-tirex.txt`. The latter pins the optional TiRex package, but the historical pretrained backbone revision remains unknown. A future fresh extraction should use an explicitly chosen revision/local model path; it must not be represented as the recovered historical revision.
 
-## Citation
+GPU execution requires a compatible PyTorch/CUDA/driver combination. `submission/environment_observed.json` records the environment used to validate the submission, **not** the historical HPC environment. CPU-only saved-result reconstruction does not require CUDA or TiRex extraction.
 
-Please cite this work as:
+## Reconstruct tables and figures from saved evidence
+
+First restore the selective evidence package into a **new working copy** as described in `docs/SUBMISSION.md`. Do not extract over originals. Source scripts expect the canonical paths above, including the evidence under `runs/` that is absent from Git alone.
+
+Validate saved scientific inputs without modifying them (writes package validation records):
+
+```bash
+python -B scripts/prepare_submission.py verify --originals
+```
+
+This checks an existing package; it does not regenerate scientific outputs. On a receiver with only the selected archives, use `verify` without `--originals`; the signal archive and resume-only checkpoints are separate transfers.
+
+To rebuild derived tables and figures, use a disposable reproduction copy: the following commands **write derived outputs** at their normal paths and should not run on the preserved submission originals.
+
+```bash
+python scripts/build_thesis_results.py
+python scripts/plot_thesis_results.py
+```
+
+The first reads original test JSONs, links them by experiment identity, and produces the nine CSV tables in `thesis_results/tables/`. The second uses those saved tables for general thesis figures. Chapter-specific figures additionally use:
+
+```bash
+python scripts/plot_chapter5_average_macrof1_transfer_summary.py
+python scripts/plot_chapter5_data_efficiency.py
+python scripts/plot_chapter5_finetuning_comparison.py
+python scripts/plot_chapter5_hybrid_comparison.py
+python scripts/plot_chapter5_three_panel_comparison.py
+```
+
+The three `plot_chapter5_*three_regimes_cpsc.py` scripts and `scripts/plot_chapter5_mamba_vs_resnet_three_regimes_cpsc.py` provide supplementary views. The architecture-validation generator is `scripts/plot_verified_architecture_validation.py`; it deliberately refuses existing outputs, so use a fresh destination checkout rather than deleting submission figures. Inspect its output constants first.
+
+Meeting discussion figures are separately labelled in `thesis_results/experimental_results_analysis/`; their generator and validation JSON are preserved. The ECG generator is `thesis_results/figures/ecg_waveform/generate_annotated_ecg.py` and requires its `source/` files from the evidence archive. Its Q annotation is a documented manual illustrative assignment, not independently validated wave delineation. The last PNG-only text adjustment intentionally left the PDF unchanged; both original exports are preserved without silently revising either.
+
+Earlier analyses are available through `scripts/analyze_phase3_cross_dataset.py`, `scripts/analyze_phase4_results.py`, and `scripts/analyze_phase4_complete.py`. These regenerate their own historical analysis directories and are not the master table builder. Never mix default baseline metrics, tuned architectures, validation scores, or tuned-threshold evaluations when reconstructing a thesis comparison.
+
+## Rerunning experiments: supported commands, not exact historical reconstruction
+
+Use new output directories. Do not overwrite submission runs or relabel new runs as the historical experiments. Recoverable historical budgets and their limitations are listed in `docs/SUBMISSION.md`.
+
+Example baseline rerun with an explicitly stated 10-epoch budget:
+
+```bash
+python scripts/run_phase2.py --datasets ptbxl cpsc2018 chapman_shaoxing --models rnn lstm gru resnet1d patchtst mamba --epochs 10 --output-root runs/reproduction_phase2
+```
+
+The existing baseline/hybrid trainer has no explicit seed argument or initialization protocol; this command does not recreate a known historical random seed. No training algorithm was changed for submission preparation.
+
+Example hybrid rerun:
+
+```bash
+python src/training/train.py --dataset ptbxl --model gru_mamba --epochs 20 --output-dir runs/reproduction_hybrids/ptbxl/gru_mamba
+```
+
+GRU/Mamba zero-shot launchers restore their registered selected source checkpoints. Write new results:
+
+```bash
+python scripts/run_phase3_gru_eval.py --output-dir results/reproduction_phase3/gru --summary results/reproduction_phase3/gru_summary.csv
+python scripts/run_phase3_mamba_eval.py --output-dir results/reproduction_phase3/mamba --summary results/reproduction_phase3/mamba_summary.csv
+```
+
+`scripts/run_phase3_extension_eval.py` exposes a 30-task plan; indices 0-5 are the ResNet1D directions. The remaining hybrid transfer tasks are supported experiments, not claimed completed thesis results. Use a new output root when executing tasks.
+
+Phase 4 supports a populated experiment configuration through `scripts/run_phase4_finetune.py` and the registry in `configs/phase4_checkpoints.yaml`. `configs/phase4_finetune.yaml` is an empty template, not a directly executable experiment. Populate a new configuration/output root using the documented workflow; historical absolute HPC paths may need explicit local mapping in the new configuration. Preserve historical configurations unchanged.
+
+TiRex extraction/head commands support `--output-root` for a separate rerun. `scripts/extract_tirex_embeddings.py` also accepts `--revision`, `--model-path`, and `--cache-dir`. The historical package uses `runs/Phase 4.1/tirex/`, while the default YAML uses `runs/tirex_zero_shot_classification/`. The balancing script is `scripts/run_balanced_class_experiment.py` with `configs/balanced_class_ptbxl_gru.yaml`; its default output is `runs/balanced_class/ptbxl/gru`, while preserved evidence is under `runs/Phase 4.1/`. Document any new configuration and output mapping.
+
+## Training, evaluation, and interpretation
+
+Training uses BCEWithLogitsLoss and validation Macro-AUROC checkpoint selection. Evaluation applies sigmoid and a 0.5 threshold for F1. Macro-F1 includes all configured classes with `zero_division=0`. Macro-AUROC averages classes with positives and negatives; Macro-AUPRC is mean scikit-learn average precision over classes with at least one positive. These definitions are implemented in `src/training/metrics.py`.
+
+Phase 4 fine-tunes all parameters from source checkpoints on nested target-training subsets, seed 42; validation and test partitions remain full and fixed. The six-direction averages are descriptive, not repeated-seed statistical estimates. Different training budgets and unrecorded initialization prevent attributing every baseline/hybrid/balancing difference solely to architecture or sampling.
+
+## HPC / Slurm
+
+Slurm wrappers require Linux, scheduler commands, appropriate partitions/GRES, allocated resources, and `.venv/bin/activate`; TiRex wrappers optionally use `.venv-tirex/`. These are FAU/NHR-oriented wrappers, not prerequisites for rebuilding saved tables on a laptop. Configure modules/CUDA according to the actual host.
+
+Read `docs/HPC_GUIDE.md`, `docs/phase4_hpc_submission.md`, and `docs/phase4_finetuning_infrastructure.md` before submitting. `scripts/submit_phase4.sh`, `scripts/slurm/phase4_finetune.slurm`, and `scripts/phase4_hpc.py` provide parameter checks, source restoration, subset records, overwrite protection, and preflight/postflight provenance. Existing completed directories must remain protected. No HPC jobs are launched by submission packaging.
+
+The test suite is `python -m unittest discover -s tests -v`; run it in a disposable working copy if filesystem effects are a concern. Submission validation uses syntax checks, safe imports, and pure result builders without running training or the full suite.
+
+## Submission artifacts and integrity
+
+```bash
+python -B scripts/prepare_submission.py build
+python -B scripts/prepare_submission.py verify --originals
+```
+
+`build` refuses an existing `submission/` directory. It selectively packages original evidence, preserves relative paths, and never writes to `data/`, `runs/`, `results/`, historical logs, or existing thesis outputs. It creates an ignored small evidence archive and a separate large archive of scientific best checkpoints, TiRex chunks, and preserved representation arrays. `last.pt` files and `data/signals.tar` are indexed and hashed but are not duplicated into those archives. See `docs/SUBMISSION.md` for transfer and verification instructions.
+
+## Citation and licensing
 
 ```bibtex
 @mastersthesis{sayad_2026_mamba_ecg,
   author = {Ibne Sayad},
-  title  = {Structured State Space Models for Cardiovascular Disease Classification using ECG Signals},
+  title = {Structured State Space Models for Cardiovascular Disease Classification using ECG Signals},
   school = {Friedrich-Alexander-Universität Erlangen-Nürnberg},
-  type   = {Forschungspraktikum in Computer Science},
-  year   = {2026},
-  note   = {Lehrstuhl für Mustererkennung (Informatik 5), Department Informatik. Advisor: Dr.-Ing. Tomás Arias Vergara. Project period: July--November 2026}
+  type = {Master's thesis},
+  year = {2026},
+  note = {Lehrstuhl für Mustererkennung (Informatik 5). Advisor: Dr.-Ing. Tomás Arias Vergara}
 }
 ```
 
-The original dataset publications and releases must also be cited according to their respective source pages.
-
-## License
-
-No repository-level license file is currently present. This documentation update does not change the project's licensing status. The ECG datasets remain subject to their respective upstream licenses, terms of use, and access conditions.
+Cite the original dataset/model releases as appropriate. No repository-wide license is asserted by this submission preparation. Dataset metadata/signals and TiRex weights remain subject to their original terms. Transfer restricted evidence through the authorized thesis submission channel rather than publishing it automatically.

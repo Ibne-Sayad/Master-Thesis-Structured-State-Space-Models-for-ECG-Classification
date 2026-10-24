@@ -1,0 +1,417 @@
+{
+  "commit": "8b91b70166f996635671054bb16243bb394d3f39",
+  "files": {
+    "data/metadata.csv": {
+      "rows": 77281,
+      "sha256": "8a33cd59f45f19f60c20adc2794ae1d7171cd194907221602655f3f496c1ecb7",
+      "columns": [
+        "record_id",
+        "signal_path",
+        "patient_id",
+        "gender",
+        "age",
+        "diagnostic_superclass__NORM",
+        "diagnostic_superclass__MI",
+        "diagnostic_superclass__STTC",
+        "diagnostic_superclass__CD",
+        "diagnostic_superclass__HYP",
+        "diagnostic_superclass__OTHER"
+      ],
+      "duplicate_record_ids": 0
+    },
+    "data/split_manifest.csv": {
+      "rows": 77281,
+      "sha256": "7c31d25dd05f126f945c62af892de437b6b0d0a1b73975c6f7370afa3b3a7c44",
+      "columns": [
+        "dataset",
+        "record_id",
+        "patient_id",
+        "split"
+      ],
+      "duplicate_record_ids": 0
+    },
+    "data/processed/ecg_3_datasets/manifest.csv": {
+      "rows": 77281,
+      "sha256": "1b7792a4c658a124443384dce1f9f395c696f35fbfe49f636b57ad7e66270f85",
+      "columns": [
+        "dataset",
+        "record_id",
+        "patient_id",
+        "split",
+        "signal_path",
+        "tar_path",
+        "tar_member",
+        "gender",
+        "age",
+        "diagnostic_superclass__NORM",
+        "diagnostic_superclass__MI",
+        "diagnostic_superclass__STTC",
+        "diagnostic_superclass__CD",
+        "diagnostic_superclass__HYP",
+        "diagnostic_superclass__OTHER"
+      ],
+      "duplicate_record_ids": 0
+    }
+  },
+  "groups": {
+    "chapman_shaoxing": {
+      "records": 45152,
+      "patients_unique_stored_ids": 45152,
+      "missing_patient_ids": 0,
+      "splits": {
+        "train": 31774,
+        "test": 8882,
+        "val": 4496
+      },
+      "patients_per_split": {
+        "test": 8882,
+        "train": 31774,
+        "val": 4496
+      },
+      "overlap_patient_ids": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "labels": {
+        "diagnostic_superclass__NORM": 6438,
+        "diagnostic_superclass__MI": 205,
+        "diagnostic_superclass__STTC": 13823,
+        "diagnostic_superclass__CD": 6756,
+        "diagnostic_superclass__HYP": 1805,
+        "diagnostic_superclass__OTHER": 1040
+      },
+      "label_values": {
+        "diagnostic_superclass__NORM": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__MI": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__STTC": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__CD": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__HYP": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__OTHER": [
+          0,
+          1
+        ]
+      },
+      "label_cardinality": {
+        "0": 19558,
+        "1": 21491,
+        "2": 3739,
+        "3": 358,
+        "4": 6
+      },
+      "gender": {
+        "Male": 25454,
+        "Female": 19676,
+        "Unknown": 22
+      },
+      "age": {
+        "nonmissing": 45097,
+        "missing": 55,
+        "mean": 58.20846176020578,
+        "median": 61.0,
+        "min": 0.0,
+        "max": 89.0,
+        "negative": 0,
+        "over_100": 0
+      },
+      "source_csv_lines": {
+        "first": 2,
+        "last": 45153
+      },
+      "record_id_prefixes": {
+        "JS": 45152
+      },
+      "patient_id_equals_record_stem": 45152
+    },
+    "cpsc2018": {
+      "records": 10330,
+      "patients_unique_stored_ids": 10330,
+      "missing_patient_ids": 0,
+      "splits": {
+        "train": 7165,
+        "test": 2122,
+        "val": 1043
+      },
+      "patients_per_split": {
+        "test": 2122,
+        "train": 7165,
+        "val": 1043
+      },
+      "overlap_patient_ids": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "labels": {
+        "diagnostic_superclass__NORM": 918,
+        "diagnostic_superclass__MI": 1850,
+        "diagnostic_superclass__STTC": 3002,
+        "diagnostic_superclass__CD": 3177,
+        "diagnostic_superclass__HYP": 223,
+        "diagnostic_superclass__OTHER": 1185
+      },
+      "label_values": {
+        "diagnostic_superclass__NORM": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__MI": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__STTC": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__CD": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__HYP": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__OTHER": [
+          0,
+          1
+        ]
+      },
+      "label_cardinality": {
+        "0": 1028,
+        "1": 8362,
+        "2": 833,
+        "3": 101,
+        "4": 6
+      },
+      "gender": {
+        "Male": 5542,
+        "Female": 4788
+      },
+      "age": {
+        "nonmissing": 10318,
+        "missing": 12,
+        "mean": 61.40366350067843,
+        "median": 64.0,
+        "min": 1.0,
+        "max": 92.0,
+        "negative": 0,
+        "over_100": 0
+      },
+      "source_csv_lines": {
+        "first": 45154,
+        "last": 55483
+      },
+      "record_id_prefixes": {
+        "A": 6877,
+        "Q": 3453
+      },
+      "patient_id_equals_record_stem": 10330
+    },
+    "ptbxl": {
+      "records": 21799,
+      "patients_unique_stored_ids": 21799,
+      "missing_patient_ids": 0,
+      "splits": {
+        "train": 15276,
+        "test": 4306,
+        "val": 2217
+      },
+      "patients_per_split": {
+        "test": 4306,
+        "train": 15276,
+        "val": 2217
+      },
+      "overlap_patient_ids": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "labels": {
+        "diagnostic_superclass__NORM": 9069,
+        "diagnostic_superclass__MI": 5469,
+        "diagnostic_superclass__STTC": 5235,
+        "diagnostic_superclass__CD": 4898,
+        "diagnostic_superclass__HYP": 2649,
+        "diagnostic_superclass__OTHER": 41
+      },
+      "label_values": {
+        "diagnostic_superclass__NORM": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__MI": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__STTC": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__CD": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__HYP": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__OTHER": [
+          0,
+          1
+        ]
+      },
+      "label_cardinality": {
+        "0": 370,
+        "1": 16722,
+        "2": 3638,
+        "3": 913,
+        "4": 156
+      },
+      "gender": {
+        "Female": 11354,
+        "Male": 10445
+      },
+      "age": {
+        "nonmissing": 21506,
+        "missing": 293,
+        "mean": 59.53724541988282,
+        "median": 61.0,
+        "min": 2.0,
+        "max": 89.0,
+        "negative": 0,
+        "over_100": 0
+      },
+      "source_csv_lines": {
+        "first": 55484,
+        "last": 77282
+      },
+      "record_id_prefixes": {
+        "": 21799
+      },
+      "patient_id_equals_record_stem": 21799
+    },
+    "COMBINED": {
+      "records": 77281,
+      "patients_unique_stored_ids": 77281,
+      "missing_patient_ids": 0,
+      "splits": {
+        "train": 54215,
+        "test": 15310,
+        "val": 7756
+      },
+      "patients_per_split": {
+        "test": 15310,
+        "train": 54215,
+        "val": 7756
+      },
+      "overlap_patient_ids": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "labels": {
+        "diagnostic_superclass__NORM": 16425,
+        "diagnostic_superclass__MI": 7524,
+        "diagnostic_superclass__STTC": 22060,
+        "diagnostic_superclass__CD": 14831,
+        "diagnostic_superclass__HYP": 4677,
+        "diagnostic_superclass__OTHER": 2266
+      },
+      "label_values": {
+        "diagnostic_superclass__NORM": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__MI": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__STTC": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__CD": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__HYP": [
+          0,
+          1
+        ],
+        "diagnostic_superclass__OTHER": [
+          0,
+          1
+        ]
+      },
+      "label_cardinality": {
+        "0": 20956,
+        "1": 46575,
+        "2": 8210,
+        "3": 1372,
+        "4": 168
+      },
+      "gender": {
+        "Male": 41441,
+        "Female": 35818,
+        "Unknown": 22
+      },
+      "age": {
+        "nonmissing": 76921,
+        "missing": 360,
+        "mean": 59.00856723131525,
+        "median": 62.0,
+        "min": 0.0,
+        "max": 92.0,
+        "negative": 0,
+        "over_100": 0
+      },
+      "source_csv_lines": {
+        "first": 2,
+        "last": 77282
+      },
+      "record_id_prefixes": {
+        "JS": 45152,
+        "": 21799,
+        "A": 6877,
+        "Q": 3453
+      },
+      "patient_id_equals_record_stem": 77281
+    }
+  },
+  "combined_dataset_scoped_patients": 77281,
+  "metadata_not_in_manifest": 0,
+  "manifest_not_in_metadata": 0,
+  "split_not_in_manifest": 0,
+  "metadata_field_mismatches": {
+    "signal_path": 0,
+    "patient_id": 0,
+    "gender": 0,
+    "age": 0,
+    "diagnostic_superclass__NORM": 0,
+    "diagnostic_superclass__MI": 0,
+    "diagnostic_superclass__STTC": 0,
+    "diagnostic_superclass__CD": 0,
+    "diagnostic_superclass__HYP": 0,
+    "diagnostic_superclass__OTHER": 0
+  },
+  "split_field_mismatches": {
+    "dataset": 0,
+    "patient_id": 0,
+    "split": 0
+  }
+}

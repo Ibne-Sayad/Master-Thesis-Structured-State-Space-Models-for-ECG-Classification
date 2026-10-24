@@ -1,0 +1,546 @@
+{
+  "submission_count_checks": [
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_10/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_100/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_10/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_100/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_10/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_100/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_10/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_100/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_10/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_100/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_10/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_100/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_10/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_100/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_10/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_100/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_10/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_100/seed_42/submission_metadata.json",
+      "dataset": "ptbxl",
+      "available_training_count": 15276,
+      "validation_count": 2217,
+      "test_count": 4306
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_10/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_100/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_10/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_100/seed_42/submission_metadata.json",
+      "dataset": "chapman_shaoxing",
+      "available_training_count": 31774,
+      "validation_count": 4496,
+      "test_count": 8882
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_1/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_10/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_100/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_25/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_5/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_1/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_100/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_25/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_5/seed_42/submission_metadata.json",
+      "dataset": "cpsc2018",
+      "available_training_count": 7165,
+      "validation_count": 1043,
+      "test_count": 2122
+    }
+  ],
+  "count_mismatches": [],
+  "selected_samples_checks": [
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 717,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_cpsc2018/resnet1d/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 7165,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 1528,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/chapman_shaoxing_to_ptbxl/resnet1d/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 15276,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 3178,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_chapman_shaoxing/resnet1d/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 31774,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 1528,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/cpsc2018_to_ptbxl/resnet1d/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 15276,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 3178,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_chapman_shaoxing/resnet1d/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 31774,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 717,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/Phase 4.1/resnet1d_phase4/ptbxl_to_cpsc2018/resnet1d/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 7165,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 717,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/gru/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 7165,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 717,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_cpsc2018/mamba/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 7165,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 1528,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/gru/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 15276,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 1528,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/chapman_shaoxing_to_ptbxl/mamba/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 15276,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 3178,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/gru/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 31774,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 3178,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_chapman_shaoxing/mamba/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 31774,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 1528,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/gru/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 15276,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 1528,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/cpsc2018_to_ptbxl/mamba/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 15276,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 3178,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/gru/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 31774,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 3178,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_chapman_shaoxing/mamba/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 31774,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_1/seed_42/selected_target_train_samples.csv",
+      "rows": 72,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 717,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 7165,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_25/seed_42/selected_target_train_samples.csv",
+      "rows": 1792,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/gru/frac_5/seed_42/selected_target_train_samples.csv",
+      "rows": 359,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_1/seed_42/selected_target_train_samples.csv",
+      "rows": 72,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_10/seed_42/selected_target_train_samples.csv",
+      "rows": 717,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_100/seed_42/selected_target_train_samples.csv",
+      "rows": 7165,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_25/seed_42/selected_target_train_samples.csv",
+      "rows": 1792,
+      "duplicates": 0,
+      "outside_train": 0
+    },
+    {
+      "path": "runs/phase4/ptbxl_to_cpsc2018/mamba/frac_5/seed_42/selected_target_train_samples.csv",
+      "rows": 359,
+      "duplicates": 0,
+      "outside_train": 0
+    }
+  ]
+}
